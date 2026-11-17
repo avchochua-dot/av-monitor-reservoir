@@ -8183,7 +8183,60 @@ aside.sidebar{
    * Không hiển thị URL này trên giao diện.
    */
   window.AVUONG_AI_WEBAPP_URL =
-    "https://script.google.com/macros/s/AKfycbyNuZZLLTtl_cZJ8ZPimC7veepHFv_jQkkAX05F9dvXU3ARp0SMmtOmtozPu7_q1N4g/exec";
+    "https://script.google.com/macros/s/AKfycbzwZ-zHQ4srBvD0EX7npHAFD01tM6_MA1UFjzzk0UjlW7bS1fpViNR9v4pqHNB0PRJg/exec";
+</script>
+
+<script>
+  /*
+   * MỰC NƯỚC VẬN HÀNH THEO QĐ 2138/QĐ-TTg (06/11/2026)
+   * Bảng 1: mực nước cao nhất thời kỳ mùa lũ trong điều kiện bình thường.
+   * Bảng 2: mực nước đón lũ thấp nhất (ô 01/9–21/11 là ô gộp theo bản ký).
+   * Dùng chung cho mặt cắt đập, tab Tổng quan, tab PCTT và các giá trị mặc định.
+   */
+  window.AVQD2138 = (function(){
+    const PERIODS = [
+      {label:"01/9–30/9", start:901, end:930},
+      {label:"01/10–31/10", start:1001, end:1031},
+      {label:"01/11–21/11", start:1101, end:1121},
+      {label:"22/11–20/12", start:1122, end:1220}
+    ];
+    const LEVELS = {
+      AVUONG:     {normal:380,   dead:340, b1:[[374,374],[373,373],[374,376],[377,380]],         b2:[[367,368],[367,368],[367,368],[376,376]]},
+      DAKMI4:     {normal:258,   dead:240, b1:[[254,254],[253,253],[253,255],[256,258]],         b2:[[249,251],[249,251],[249,251],[255,255]]},
+      SONGBUNG4:  {normal:222.5, dead:205, b1:[[217,217],[216.5,216.5],[217.5,218],[218.5,222.5]], b2:[[214,216],[214,216],[214,216],[218,218]]},
+      SONGTRANH2: {normal:175,   dead:140, b1:[[168,168],[167,167],[168,171],[173,175]],         b2:[[162,163],[162,163],[162,163],[172,172]]}
+    };
+    function monthDay(value){
+      if(typeof value === "string"){
+        const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/.test(value.trim());
+        const m = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if(m && !hasZone) return Number(m[2]) * 100 + Number(m[3]);
+      }
+      let d = value instanceof Date ? value : new Date(value === undefined || value === null ? Date.now() : value);
+      if(Number.isNaN(d.getTime())) d = new Date();
+      const parts = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Ho_Chi_Minh",month:"numeric",day:"numeric"}).formatToParts(d);
+      const get = t => Number((parts.find(p => p.type === t) || {}).value);
+      return get("month") * 100 + get("day");
+    }
+    function at(code, date){
+      const c = LEVELS[code];
+      if(!c) return null;
+      const v = monthDay(date);
+      const i = PERIODS.findIndex(p => v >= p.start && v <= p.end);
+      if(i < 0){
+        return {code, season:"DRY", period:"Mùa cạn (21/12–31/8)", normal:c.normal, dead:c.dead,
+          normalMin:null, normalMax:null, receptionMin:null, receptionMax:null};
+      }
+      return {code, season:"FLOOD", period:PERIODS[i].label, normal:c.normal, dead:c.dead,
+        normalMin:c.b1[i][0], normalMax:c.b1[i][1], receptionMin:c.b2[i][0], receptionMax:c.b2[i][1]};
+    }
+    function range(a, b){
+      if(a === null || a === undefined) return "Không áp dụng";
+      const f = x => String(x).replace(".", ",");
+      return a === b ? f(a) : f(a) + "–" + f(b);
+    }
+    return {at, range, monthDay, levels:LEVELS, periods:PERIODS, procedure:"2138/QĐ-TTg"};
+  })();
 </script>
 
 
@@ -11809,7 +11862,7 @@ body.avdam-presenting{overflow:hidden}
             <div class="av7-bottom">
               <div class="av7-level-legend">
                 <span><i></i>MNDBT <b>380 m</b></span>
-                <span><i class="teal"></i>MN đón lũ <b>370 m</b></span>
+                <span><i class="teal"></i>MN đón lũ <b id="avDamFloodLegend">367–368 m</b></span>
                 <span><i class="amber"></i>Ngưỡng tràn <b>363 m</b></span>
                 <span><i class="red"></i>MNC <b>340 m</b></span>
               </div>
@@ -14068,7 +14121,7 @@ body.av-fs-fallback-open #mainChartFullscreenArea.av-fs-active > .long-chart-min
                 <div class="pctt-title-icon">📏</div>
                 <div>
                   <h2>Bảng quy định mực nước vận hành hồ chứa thủy điện</h2>
-                  <p>Các đường ngang trên biểu đồ MNH được lấy từ bảng này. MNC dùng để đặt thang đo trục mực nước.</p>
+                  <p>Theo QĐ 2138/QĐ-TTg (06/11/2026), thời kỳ <b id="pcttRulePeriod">01/11–21/11</b>. Bảng 1 và Bảng 2 thay đổi theo thời kỳ mùa lũ, không áp dụng trong mùa cạn; đường trên biểu đồ MNH đổi theo ngày của từng điểm số liệu. MNC dùng để đặt thang đo trục mực nước.</p>
                 </div>
               </div>
             </div>
@@ -14093,18 +14146,18 @@ body.av-fs-fallback-open #mainChartFullscreenArea.av-fs-active > .long-chart-min
                   <td><span class="pctt-rule-value">175</span></td>
                 </tr>
                 <tr class="pctt-rule-row rule-pre">
-                  <td><span class="pctt-rule-label"><span class="pctt-rule-dot"></span>Trước lũ cao nhất</span></td>
-                  <td><span class="pctt-rule-value">376</span></td>
-                  <td><span class="pctt-rule-value">255</span></td>
-                  <td><span class="pctt-rule-value">217.5</span></td>
-                  <td><span class="pctt-rule-value">172</span></td>
+                  <td><span class="pctt-rule-label"><span class="pctt-rule-dot"></span>Cao nhất ĐK bình thường (Bảng 1)</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="AVUONG:b1">374–376</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="DAKMI4:b1">253–255</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="SONGBUNG4:b1">217,5–218</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="SONGTRANH2:b1">168–171</span></td>
                 </tr>
                 <tr class="pctt-rule-row rule-low">
-                  <td><span class="pctt-rule-label"><span class="pctt-rule-dot"></span>Đón lũ thấp nhất</span></td>
-                  <td><span class="pctt-rule-value">370</span></td>
-                  <td><span class="pctt-rule-value">251.5</span></td>
-                  <td><span class="pctt-rule-value">216</span></td>
-                  <td><span class="pctt-rule-value">165</span></td>
+                  <td><span class="pctt-rule-label"><span class="pctt-rule-dot"></span>Đón lũ thấp nhất (Bảng 2)</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="AVUONG:b2">367–368</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="DAKMI4:b2">249–251</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="SONGBUNG4:b2">214–216</span></td>
+                  <td><span class="pctt-rule-value" data-qd2138="SONGTRANH2:b2">162–163</span></td>
                 </tr>
                 <tr class="pctt-rule-row rule-dead">
                   <td><span class="pctt-rule-label"><span class="pctt-rule-dot"></span>Mực nước chết</span></td>
@@ -14118,7 +14171,31 @@ body.av-fs-fallback-open #mainChartFullscreenArea.av-fs-active > .long-chart-min
           </div>
         </section>
 
-        <section class="pctt-chart-grid">
+        <script>
+  /* Cập nhật bảng mực nước PCTT và chú thích mặt cắt đập theo ngày hiện tại (QĐ 2138). */
+  (function(){
+    function fillQD2138(){
+      if(!window.AVQD2138) return;
+      const Q = window.AVQD2138;
+      document.querySelectorAll("[data-qd2138]").forEach(el=>{
+        const [code, table] = el.getAttribute("data-qd2138").split(":");
+        const lim = Q.at(code);
+        if(!lim) return;
+        el.textContent = lim.season !== "FLOOD"
+          ? "Không áp dụng"
+          : table === "b1" ? Q.range(lim.normalMin, lim.normalMax) : Q.range(lim.receptionMin, lim.receptionMax);
+      });
+      const today = Q.at("AVUONG");
+      const period = document.getElementById("pcttRulePeriod");
+      if(period && today) period.textContent = today.period;
+      const legend = document.getElementById("avDamFloodLegend");
+      if(legend && today) legend.textContent = today.season === "FLOOD" ? Q.range(today.receptionMin, today.receptionMax) + " m" : "Không áp dụng (mùa cạn)";
+    }
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", fillQD2138);
+    else fillQD2138();
+  })();
+</script>
+<section class="pctt-chart-grid">
           <div class="pctt-chart-card">
             <div class="pctt-chart-head">
               <div>
@@ -16267,7 +16344,7 @@ window.AVOperation = (function(){
                     <div class="spill-level-arrow">→</div>
                     <div class="spill-field">
                       <label>MNH mục tiêu <span class="spill-required">*</span></label>
-                      <div class="spill-input-wrap"><input id="spillLevelTarget" class="spill-input" type="number" min="340" max="380" step="0.01" value="370.00"><span class="spill-unit">m</span></div>
+                      <div class="spill-input-wrap"><input id="spillLevelTarget" class="spill-input" type="number" min="340" max="380" step="0.01" value="368.00"><span class="spill-unit">m</span></div>
                     </div>
                     <div class="spill-level-delta" id="spillLevelDelta">Cần hạ: 2,00 m</div>
                   </div>
@@ -16621,7 +16698,7 @@ window.AVOperation = (function(){
             <input id="fcQFlood" type="number" value="600" min="0" step="10">
           </label>
           <label><span class="fc-label-title"><span class="fc-label-icon"><svg class="fc-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M8 5h8M8 10h5M8 15h8M8 20h5"/></svg></span>Mực nước đón lũ (m)</span>
-            <input id="fcFloodLevel" type="number" value="370.00" step="0.01">
+            <input id="fcFloodLevel" type="number" value="368.00" step="0.01" title="Bảng 2 QĐ 2138: 367–368 m (01/9–21/11); 376 m (22/11–20/12)">
           </label>
           <label><span class="fc-label-title"><span class="fc-label-icon"><svg class="fc-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Mực nước mục tiêu sau tích (m)</span>
             <input id="fcTargetLevel" type="number" value="379.50" step="0.01">
@@ -16743,40 +16820,39 @@ window.AVOperation = (function(){
                 <summary data-icon="🌧️">Trước lũ – chuẩn bị đón lũ</summary>
                 <div class="ai-chat-quick-list">
                   <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 05/9, MNH 379m, HAN 6,2m, HHK 14m, Q về 300m3/s, có dự báo một đợt mưa lũ mới. Hồ cần chuẩn bị vận hành thế nào?">Có dự báo lũ, MNH đang cao</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 08/9, MNH 375m, HAN 6m, HHK 14m, Q về 350m3/s, có dự báo mưa lũ mới. Có cần tiếp tục hạ MNH không?">MNH dưới mức trước lũ</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/11, MNH 380m, HAN 7m, HHK 15m, Q về 400m3/s, có dự báo mưa lớn. Cao trình mục tiêu trước lũ là bao nhiêu?">Trước lũ thời kỳ 16/11–15/12</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, chưa có dự báo mưa lũ mới. Có cần hạ về 370m không?">Phân biệt mức trước lũ và đón lũ</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 08/9, MNH 367,5m, HAN 6m, HHK 14m, Q về 350m3/s, có dự báo mưa lũ mới. Có cần tiếp tục hạ MNH không?">MNH đã ở mực nước đón lũ</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 25/11, MNH 380m, HAN 7m, HHK 15m, Q về 400m3/s, có dự báo mưa lũ. Hồ cần vận hành thế nào?">Thời kỳ 22/11–20/12 (đón lũ 376 m)</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, Q về 200m3/s, chưa có dự báo mưa lũ mới. Hồ cần vận hành thế nào?">Không có dự báo, MNH vượt Bảng 1</button>
                 </div>
               </details>
 
               <details class="ai-chat-quick-group flood-start">
                 <summary data-icon="🌊">Lũ xuất hiện – lũ đang lên</summary>
                 <div class="ai-chat-quick-list">
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, HAN 7m, HHK 15m, Q về tăng lên 470m3/s, có dự báo mưa lớn. Hồ đang thuộc nhánh nào?">Q về bắt đầu vượt 450</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Q về tăng nhanh từ 450 lên 580m3/s, HAN 8,2m, HHK 15,7m. Có cần duy trì MNH hiện tại không?">Q về trong vùng 450–600</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mực nước Ái Nghĩa đang tăng nhưng vẫn dưới 8,5m, Hội Khách dưới 16m, Q về 550m3/s. Đối chiếu chế độ vận hành nào?">Hạ du tăng nhưng chưa vượt ngưỡng</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Q về đang tăng liên tục và có cảnh báo lũ mới nhưng chưa có lệnh vận hành. Cần bổ sung thông tin gì trước khi kết luận?">Thiếu lệnh khi lũ đang lên</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 372m, HAN 7m, HHK 15m, Q về tăng lên 470m3/s, không có dự báo mưa lũ. Hồ đang thuộc nhánh nào?">Không dự báo nhưng Q về vượt 450</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 15/10, MNH 372m, HAN 7,2m, HHK 15m, Q về 580m3/s, có dự báo mưa lũ. Có cần duy trì MNH không?">Q về trong vùng 450–600</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 15/10, MNH 370m, HAN 8,0m, HHK 15m, Q về 400m3/s, có dự báo mưa lũ. Hồ vận hành thế nào?">Ái Nghĩa chạm báo động II</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 15/10, MNH 372m, có dự báo mưa lũ, chưa có số liệu Ái Nghĩa. Hồ vận hành thế nào?">Thiếu số liệu Ái Nghĩa</button>
                 </div>
               </details>
 
               <details class="ai-chat-quick-group cut-flood">
                 <summary data-icon="🚨">Cắt, giảm lũ</summary>
                 <div class="ai-chat-quick-list">
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, HAN 8,6m, HHK 15,8m, Q về 650m3/s, có dự báo mưa lũ mới. Hồ thuộc nhánh vận hành nào?">HAN và Q về vượt ngưỡng</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, HAN 8,2m, HHK 16,2m, Q về 580m3/s. Có chuyển sang cắt, giảm lũ không?">HHK vượt 16m</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Q về tăng lên 720m3/s, HAN 8,7m, HHK 16,1m, hạ du đang ngập. Cần ưu tiên điều kiện nào?">Nhiều ngưỡng cùng vượt</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Đang cắt, giảm lũ, Q về giảm còn 590m3/s nhưng HAN vẫn 8,7m. Có được chuyển chế độ chưa?">Q giảm nhưng HAN còn cao</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Đang cắt, giảm lũ, HAN giảm dưới 8,5m nhưng HHK vẫn 16,2m và Q về 620m3/s. Có dừng cắt lũ không?">HHK và Q còn vượt ngưỡng</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, HAN 7,5m, HHK 15m, Q về 650m3/s, có dự báo mưa lũ mới. Hồ thuộc nhánh vận hành nào?">Q về vượt 600</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 374m, HAN 8,6m, HHK 15m, Q về 500m3/s, có dự báo mưa lũ. Hồ thuộc nhánh vận hành nào?">Ái Nghĩa đạt 8,5 m (Bảng 3)</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 374m, HAN 7,5m, HHK 16,1m, Q về 500m3/s, có dự báo mưa lũ. Hồ thuộc nhánh vận hành nào?">Hội Khách đạt 16,0 m (Bảng 3)</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 375m, HAN 8,2m, HHK 15,7m, Q về 500m3/s, chưa có lệnh vận hành. Nên duy trì hay hạ tiếp?">Trong khoảng Bảng 3 – chờ lệnh</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 25/10, MNH 380m, HAN 8,7m, HHK 16,2m, Q về 900m3/s, có dự báo mưa lũ. Hồ vận hành thế nào?">Đạt MNDBT khi lũ còn lớn</button>
                 </div>
               </details>
 
               <details class="ai-chat-quick-group maintain">
                 <summary data-icon="⏸️">Duy trì – chuyển tiếp</summary>
                 <div class="ai-chat-quick-list">
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 375m, HAN 8,2m, HHK 15,7m, Q về 500m3/s, chưa có lệnh vận hành. Nên duy trì hay hạ tiếp?">Vùng duy trì trung gian</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="HAN 8,3m, HHK 15,8m, Q về 590m3/s, không có thay đổi lớn trong 3 giờ. Có nên giữ MNH hiện tại không?">Các chỉ số sát ngưỡng</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Q về đã giảm dưới 600m3/s nhưng vẫn còn dự báo một đợt lũ mới. Có chuyển sang hạ MNH không?">Q giảm nhưng còn dự báo lũ</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Các ngưỡng HAN, HHK và Q về đều đã giảm nhưng chưa có xác nhận kết thúc giảm lũ. Có được chuyển chế độ không?">Thiếu xác nhận kết thúc giảm lũ</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/10, MNH 372m, HAN 7,0m, HHK 14,8m, Q về 520m3/s, có dự báo mưa lũ. Hồ vận hành thế nào?">Duy trì khi Q về 450–600</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Bổ sung: Q về tăng lên 650m3/s.">Cập nhật Q về vượt 600</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 05/9, MNH 365m, HAN 6m, HHK 14m, Q về 300m3/s, có dự báo mưa lũ. Hồ vận hành thế nào?">MNH thấp hơn mực nước đón lũ</button>
                 </div>
               </details>
 
@@ -16785,11 +16861,11 @@ window.AVOperation = (function(){
                 <div class="ai-chat-quick-list">
                   <button class="ai-chat-quick-btn" type="button" data-ai-question="Tình huống mới: Ngày 12/10, quá trình giảm lũ đã kết thúc, MNH 380m, HAN 7,6m, HHK 15m, Q về 700m3/s, không còn dự báo mưa lũ mới. Có hạ không?">Sau lũ nhưng Q về còn cao</button>
                   <button class="ai-chat-quick-btn" type="button" data-ai-question="Q về đã giảm còn 350m3/s.">Cập nhật Q về còn 350</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="MNH đã hạ từ 380m về 377m.">Cập nhật MNH hạ về 377m</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="HAN tăng lên 8,6m.">Cập nhật HAN vượt ngưỡng</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Q về tăng lên lại 700m3/s.">Cập nhật Q về tăng trở lại</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Quá trình giảm lũ đã kết thúc, MNH hiện 376m, HAN 7m, HHK 15m, Q về 350m3/s và không còn dự báo mưa lũ mới. Có cần hạ tiếp không?">MNH đã đạt mục tiêu 376m</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/11, quá trình giảm lũ đã kết thúc, MNH 380m, HAN 7m, HHK 15m, Q về 350m3/s, không còn dự báo mưa lũ mới. Hạ về bao nhiêu?">Sau lũ thời kỳ 16/11–15/12</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Bổ sung: có dự báo một đợt mưa lũ mới.">Cập nhật có dự báo lũ mới</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ái Nghĩa lên trên báo động 2.">Cập nhật Ái Nghĩa vượt BĐ II</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="HAN giảm còn 6,2m.">Cập nhật Ái Nghĩa dưới BĐ I</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="MNH đã hạ từ 380m về 373m.">Cập nhật MNH về 373 m (Bảng 1)</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Tình huống mới: Ngày 25/11, quá trình giảm lũ đã kết thúc, MNH 380,5m, HAN 6m, HHK 14m, Q về 300m3/s, không còn dự báo mưa lũ mới. Hạ về bao nhiêu?">Sau lũ thời kỳ 22/11–20/12</button>
                 </div>
               </details>
 
@@ -16797,34 +16873,35 @@ window.AVOperation = (function(){
                 <summary data-icon="☀️">Mùa cạn – cấp nước, phát điện</summary>
                 <div class="ai-chat-quick-list">
                   <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/3 thuộc thời kỳ mùa cạn nào và lưu lượng xả trung bình ngày cần đối chiếu ra sao?">Mùa cạn ngày 20/3</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 15/5, MNH nằm trong khoảng mực nước quy định. Tổng lưu lượng xả trung bình ngày cần duy trì bao nhiêu?">Thời kỳ III, MNH trong khoảng</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/7, MNH thấp hơn khoảng mực nước quy định. Lưu lượng xả trung bình ngày cần đối chiếu thế nào?">Thời kỳ IV, MNH dưới khoảng</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Trong mùa cạn, thời gian xả liên tục tối thiểu trong ngày là bao nhiêu giờ và bắt đầu, kết thúc vào thời điểm nào?">Thời gian xả liên tục</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mùa cạn nhưng xuất hiện một đợt lũ bất thường, có tiếp tục áp dụng chế độ xả mùa cạn không?">Lũ bất thường trong mùa cạn</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 15/5, MNH 368m. Tổng lưu lượng xả trung bình ngày cần duy trì bao nhiêu?">Thời kỳ III, MNH trong khoảng</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/7, MNH 350m. Lưu lượng xả trung bình ngày cần đối chiếu thế nào?">Thời kỳ IV, MNH dưới khoảng</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Trong mùa cạn, mỗi ngày hồ A Vương phải xả mấy đợt, bắt đầu và kết thúc lúc mấy giờ?">Số đợt và giờ xả mùa cạn</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Khi hồ về mực nước chết thì lưu lượng xả tối thiểu về hạ du là bao nhiêu?">Hồ về mực nước chết</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mùa cạn nhưng xuất hiện lũ bất thường thì vận hành thế nào?">Lũ bất thường trong mùa cạn</button>
                 </div>
               </details>
 
               <details class="ai-chat-quick-group lookup">
-                <summary data-icon="📘">Tra cứu quy trình</summary>
+                <summary data-icon="📘">Tra cứu quy trình 2138</summary>
                 <div class="ai-chat-quick-list">
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mực nước đón lũ hồ A Vương từ 01/9 đến 15/11 là bao nhiêu?">Mực nước đón lũ 01/9–15/11</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mực nước đón lũ hồ A Vương từ 16/11 đến 15/12 là bao nhiêu?">Mực nước đón lũ 16/11–15/12</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngưỡng HAN, HHK và Q về để chuyển sang cắt, giảm lũ là bao nhiêu?">Ngưỡng cắt, giảm lũ</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Sau khi kết thúc giảm lũ, hồ A Vương phải đưa MNH về cao trình nào?">Mục tiêu MNH sau lũ</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Phân biệt mực nước đón lũ thấp nhất và mực nước cao nhất trước lũ của hồ A Vương.">Phân biệt các cao trình mùa lũ</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Điều kiện nào phải đồng thời thỏa mãn trước khi chuyển từ cắt, giảm lũ sang khôi phục MNH?">Điều kiện chuyển chế độ sau lũ</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mực nước đón lũ thấp nhất của hồ A Vương là bao nhiêu?">Mực nước đón lũ (Bảng 2)</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mực nước cao nhất trong điều kiện bình thường là bao nhiêu?">Mực nước cao nhất (Bảng 1)</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngưỡng báo động và ngưỡng cắt giảm lũ là bao nhiêu?">Ngưỡng báo động, Bảng 3</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Sau khi cắt, giảm lũ, khi nào được đưa MNH về mực nước Bảng 1?">Điều kiện khôi phục MNH sau lũ</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mùa lũ quy định lưu lượng tối thiểu về hạ du?">Lưu lượng xả tối thiểu</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Tích nước cuối mùa lũ quy định thế nào?">Tích nước cuối mùa lũ</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Lệnh vận hành phải thể hiện những thông tin gì?">Nội dung lệnh vận hành</button>
                 </div>
               </details>
 
               <details class="ai-chat-quick-group abnormal">
                 <summary data-icon="⚠️">Bất thường – an toàn công trình</summary>
                 <div class="ai-chat-quick-list">
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Các trường hợp nào được xem là vận hành trong tình huống bất thường?">Các tình huống bất thường</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mất hoàn toàn liên lạc với cơ quan điều hành thì cần ưu tiên xử lý thế nào?">Mất liên lạc</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Hạ du đang ngập và có nguy cơ mất an toàn công trình, hệ thống phải ưu tiên nhánh nào?">Ngập hạ du, nguy cơ an toàn</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Hệ thống quan trắc HAN hoặc HHK bị mất dữ liệu trong lúc lũ đang lên. Có thể kết luận vận hành không?">Mất dữ liệu quan trắc</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Số liệu Q về thay đổi bất thường từ 400 lên 5000m3/s trong vài phút. AI cần xử lý dữ liệu này thế nào?">Phát hiện số liệu bất thường</button>
-                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Có hai giá trị HAN khác nhau trong cùng báo cáo: 8,6m và 7,2m. Cần dùng giá trị nào?">Mâu thuẫn dữ liệu HAN</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Những trường hợp nào thuộc tình huống bất thường?">Các tình huống bất thường</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Mất liên lạc hoàn toàn, MNH 378m, Q về 500m3/s.">Mất liên lạc</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 10/10, MNH 376m, Q về 720m3/s, HAN 8,7m, HHK 16,1m, hạ du đang ngập.">Ngập hạ du, nguy cơ an toàn</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/10, MNH 690m, HAN 7m, HHK 14m, Q về 500m3/s.">Phát hiện số liệu bất thường</button>
+                  <button class="ai-chat-quick-btn" type="button" data-ai-question="Ngày 20/10, MNH 372m, HAN 8,6m và HAN 7,2m, Q về 500m3/s.">Mâu thuẫn dữ liệu HAN</button>
                 </div>
               </details>
             </div>
@@ -16972,7 +17049,8 @@ window.AVOperation = (function(){
   // --- CONFIG ---
   const SB_URL = "https://ycthhachfxczwkburnfa.supabase.co";
   const SB_KEY = "sb_publishable_Q0KbTLPBE4owO72Mz-GN6A_khF9z_Ss";
-  const RES_CONST = { WL_MAX_CHECK:382.2, WL_NORMAL:380.0, WL_FLOOD:376.0, WL_FLOOD_MIN:370.0, WL_DEAD:340.0, VOL_DEAD:77.07, VOL_MAX:343.55 };
+  const AV_QD2138_TODAY = window.AVQD2138 ? window.AVQD2138.at("AVUONG") : null;
+  const RES_CONST = { WL_MAX_CHECK:382.2, WL_NORMAL:380.0, WL_FLOOD:(AV_QD2138_TODAY && AV_QD2138_TODAY.normalMax) || 380.0, WL_FLOOD_MIN:(AV_QD2138_TODAY && AV_QD2138_TODAY.receptionMin) || 367.0, WL_DEAD:340.0, VOL_DEAD:77.07, VOL_MAX:343.55 };
   let avRuleDateLoaded = "";
   async function loadActiveOperationRule(obsTime){
     const raw = obsTime ? new Date(obsTime) : new Date();
@@ -16998,6 +17076,8 @@ window.AVOperation = (function(){
       if(floodEl) floodEl.textContent = range(floodMin,floodMax);
       const floodText = document.querySelector('#avDam_floodDatum text');
       if(floodText && Number.isFinite(floodMin)) floodText.textContent = `MNĐL thấp nhất ${range(floodMin,floodMax)}`;
+      const floodLegend = document.getElementById('avDamFloodLegend');
+      if(floodLegend) floodLegend.textContent = Number.isFinite(floodMin) ? range(floodMin,floodMax) : 'Không áp dụng (mùa cạn)';
       return true;
     }catch(err){
       console.warn('Không tải được quy tắc vận hành hiện hành:',err.message);
@@ -22257,7 +22337,8 @@ const VRAIN_RAIN_SUMMARY_URL = "/api/rain"; // Vercel proxy -> Vrain Open API
     if(!root || !Number.isFinite(h) || h < 280 || h > 400) return;
     const get = (id)=>document.getElementById('avDam_'+id);
     const fill=get('waterFill'),waves=get('surface'),line=get('current'),floating=get('floating'),boat=get('boat');
-    for(const [name,datum] of [['normalDatum',380],['floodDatum',370],['datum',363],['deadDatum',340]]) {
+    const avFloodDatum = (typeof RES_CONST !== 'undefined' && Number.isFinite(RES_CONST.WL_FLOOD_MIN)) ? RES_CONST.WL_FLOOD_MIN : 367;
+    for(const [name,datum] of [['normalDatum',380],['floodDatum',avFloodDatum],['datum',363],['deadDatum',340]]) {
       const g=get(name); if(g) g.setAttribute('transform',`translate(0 ${avDamMapY(datum)})`);
     }
     const tickGroup=get('ticks');
@@ -24523,20 +24604,16 @@ const VRAIN_RAIN_SUMMARY_URL = "/api/rain"; // Vercel proxy -> Vrain Open API
     const lastObsTime = state.lastObs ? new Date(state.lastObs.time).getTime() : 0;
 
     const getLim=(pts)=>{
-      let v=376.0;
-      if(pts.length>0){
-        const last=pts[pts.length-1];
-        const t=parseLiteral(last.time);
-        if(t){
-          const d=parseInt(t.day), m=parseInt(t.month);
-          if((m===11&&d>=16)||(m===12&&d<=15)) v=377.0;
-        }
-      }
-      return [
-        {label:'MNDBT (380.0)',data:Array(pts.length).fill(380),borderColor:'rgba(239,68,68,0.7)',borderDash:[5,5],pointRadius:0,fill:false},
-        {label:`MN trước lũ (${v})`,data:Array(pts.length).fill(v),borderColor:'rgba(245,158,11,0.7)',borderDash:[5,5],pointRadius:0,fill:false},
-        {label:'MN đón lũ min (370.0)',data:Array(pts.length).fill(370),borderColor:'rgba(37,99,235,0.55)',borderDash:[5,5],pointRadius:0,fill:false}
-      ];
+      const lines=[{label:'MNDBT (380.0)',data:Array(pts.length).fill(380),borderColor:'rgba(239,68,68,0.7)',borderDash:[5,5],pointRadius:0,fill:false}];
+      if(!pts.length || !window.AVQD2138) return lines;
+      const last=pts[pts.length-1];
+      const t=parseLiteral(last.time);
+      const lim=t ? window.AVQD2138.at("AVUONG", `2000-${String(t.month).padStart(2,"0")}-${String(t.day).padStart(2,"0")}`) : window.AVQD2138.at("AVUONG");
+      if(!lim || lim.season!=="FLOOD") return lines;
+      const r=window.AVQD2138.range;
+      lines.push({label:`MN cao nhất BT – Bảng 1 (${r(lim.normalMin,lim.normalMax)})`,data:Array(pts.length).fill(lim.normalMax),borderColor:'rgba(245,158,11,0.7)',borderDash:[5,5],pointRadius:0,fill:false});
+      lines.push({label:`MN đón lũ thấp nhất – Bảng 2 (${r(lim.receptionMin,lim.receptionMax)})`,data:Array(pts.length).fill(lim.receptionMin),borderColor:'rgba(37,99,235,0.55)',borderDash:[5,5],pointRadius:0,fill:false});
+      return lines;
     };
 
     const getFLim=(pts)=>{
@@ -28163,10 +28240,10 @@ body.slideshow-frame-mode .content::after{
    ========================================================= */
 (function(){
   const PCTT_RESERVOIRS = {
-    1: {id:1, code:"AVUONG", name:"Hồ thủy điện A Vương", shortName:"A Vương", compactName:"A Vương", color:"#2563eb", soft:"rgba(37,99,235,.10)", border:"rgba(37,99,235,.24)", limits:{normal:380, preFloodMax:376, preFloodMin:370, dead:340}},
-    2: {id:2, code:"DAKMI4", name:"Hồ thủy điện Đăk Mi 4", shortName:"Đăk Mi 4", compactName:"Đăk Mi 4", color:"#f59e0b", soft:"rgba(245,158,11,.13)", border:"rgba(245,158,11,.28)", limits:{normal:258, preFloodMax:255, preFloodMin:251.5, dead:240}},
-    3: {id:3, code:"SONGBUNG4", name:"Hồ thủy điện Sông Bung 4", shortName:"Sông Bung 4", compactName:"S.Bung 4", color:"#10b981", soft:"rgba(16,185,129,.12)", border:"rgba(16,185,129,.26)", limits:{normal:222.5, preFloodMax:217.5, preFloodMin:216, dead:205}},
-    4: {id:4, code:"SONGTRANH2", name:"Hồ thủy điện Sông Tranh 2", shortName:"Sông Tranh 2", compactName:"S.Tranh 2", color:"#ef4444", soft:"rgba(239,68,68,.11)", border:"rgba(239,68,68,.25)", limits:{normal:175, preFloodMax:172, preFloodMin:165, dead:140}}
+    1: {id:1, code:"AVUONG", name:"Hồ thủy điện A Vương", shortName:"A Vương", compactName:"A Vương", color:"#2563eb", soft:"rgba(37,99,235,.10)", border:"rgba(37,99,235,.24)", limits:{normal:380, dead:340}},
+    2: {id:2, code:"DAKMI4", name:"Hồ thủy điện Đăk Mi 4", shortName:"Đăk Mi 4", compactName:"Đăk Mi 4", color:"#f59e0b", soft:"rgba(245,158,11,.13)", border:"rgba(245,158,11,.28)", limits:{normal:258, dead:240}},
+    3: {id:3, code:"SONGBUNG4", name:"Hồ thủy điện Sông Bung 4", shortName:"Sông Bung 4", compactName:"S.Bung 4", color:"#10b981", soft:"rgba(16,185,129,.12)", border:"rgba(16,185,129,.26)", limits:{normal:222.5, dead:205}},
+    4: {id:4, code:"SONGTRANH2", name:"Hồ thủy điện Sông Tranh 2", shortName:"Sông Tranh 2", compactName:"S.Tranh 2", color:"#ef4444", soft:"rgba(239,68,68,.11)", border:"rgba(239,68,68,.25)", limits:{normal:175, dead:140}}
   };
 
   let pcttRows = [];
@@ -28363,8 +28440,8 @@ body.slideshow-frame-mode .content::after{
       {label:"Qcm/Q nhà máy", yAxisID:"yFlow", data:getSeries("turbineFlow"), borderColor:"#f59e0b", backgroundColor:"rgba(245,158,11,.10)", borderWidth:2.2, tension:.12, ...smoothLine},
       {label:"Q xả", yAxisID:"yFlow", data:getSeries("spillwayFlow"), borderColor:"#eab308", backgroundColor:"rgba(234,179,8,.10)", borderWidth:2.1, tension:.10, ...smoothLine},
       {label:"Dâng bình thường", yAxisID:"yLevel", data:rows.map(()=>cfg.limits.normal), borderColor:"#14b8a6", backgroundColor:"rgba(20,184,166,.06)", borderDash:[7,5], pointRadius:0, pointHoverRadius:0, borderWidth:1.5},
-      {label:"Trước lũ cao nhất", yAxisID:"yLevel", data:rows.map(()=>cfg.limits.preFloodMax), borderColor:"#8b5cf6", backgroundColor:"rgba(139,92,246,.06)", borderDash:[7,5], pointRadius:0, pointHoverRadius:0, borderWidth:1.5},
-      {label:"Đón lũ thấp nhất", yAxisID:"yLevel", data:rows.map(()=>cfg.limits.preFloodMin), borderColor:"#94a3b8", backgroundColor:"rgba(148,163,184,.08)", borderDash:[7,5], pointRadius:0, pointHoverRadius:0, borderWidth:1.5},
+      {label:"Cao nhất ĐK bình thường (Bảng 1)", yAxisID:"yLevel", stepped:"before", spanGaps:false, data:rows.map(row=>{const q=window.AVQD2138&&window.AVQD2138.at(cfg.code,row.time);return q?q.normalMax:null;}), borderColor:"#8b5cf6", backgroundColor:"rgba(139,92,246,.06)", borderDash:[7,5], pointRadius:0, pointHoverRadius:0, borderWidth:1.5},
+      {label:"Đón lũ thấp nhất (Bảng 2)", yAxisID:"yLevel", stepped:"before", spanGaps:false, data:rows.map(row=>{const q=window.AVQD2138&&window.AVQD2138.at(cfg.code,row.time);return q?q.receptionMin:null;}), borderColor:"#94a3b8", backgroundColor:"rgba(148,163,184,.08)", borderDash:[7,5], pointRadius:0, pointHoverRadius:0, borderWidth:1.5},
       {label:"Mực nước chết", yAxisID:"yLevel", data:rows.map(()=>cfg.limits.dead), borderColor:"#38bdf8", backgroundColor:"rgba(56,189,248,.08)", borderDash:[4,5], pointRadius:0, pointHoverRadius:0, borderWidth:1.2}
     ];
   }
@@ -29677,7 +29754,7 @@ function renderAllPctt(){
 
   function updateInputPreview(){
     const h0=num("spillLevelStart");
-    const h1=num("spillLevelTarget",370);
+    const h1=num("spillLevelTarget",368);
     const qIn=num("spillQIn");
     const qM=num("spillQMachine",78);
     const qExtraMin=num("spillQExtraMin",NaN);
@@ -29779,7 +29856,7 @@ function renderAllPctt(){
       preparedBy:el("spillPreparedBy").value.trim(),
       notes:el("spillNotes").value.trim(),
       hStart:num("spillLevelStart"),
-      hTarget:num("spillLevelTarget",370),
+      hTarget:num("spillLevelTarget",368),
       qInMode,
       qIn: qInMode==="forecast"&&Number.isFinite(forecastAverage)
         ?Number(forecastAverage)
@@ -33779,7 +33856,7 @@ ${conclusion} Khi Q về thực tế hoặc chuỗi dự báo thay đổi đáng
 
   function reset(){
     setDefaultTimes();
-    el("spillLevelStart").value="372.00";el("spillLevelTarget").value="370.00";el("spillQIn").value="100";
+    el("spillLevelStart").value="372.00";el("spillLevelTarget").value="368.00";el("spillQIn").value="100";
     el("spillQMachine").value="78";el("spillQMin").value="0";el("spillQExtraMin").value="";el("spillQExtraMax").value="";el("spillQMaxTotal").value="0";el("spillFirstHourCm").value="2";
     if(el("spillUseForecastInflow"))el("spillUseForecastInflow").checked=false;
     if(el("spillForecastSource"))el("spillForecastSource").value="auto";
@@ -34385,7 +34462,7 @@ ${conclusion} Khi Q về thực tế hoặc chuỗi dự báo thay đổi đáng
   function validate(){
     if(!dataset?.points?.length)throw new Error('Chưa tải chuỗi Q về.');
     if(curve.length<2)throw new Error('Chưa tải được đường quan hệ Z–V.');
-    const q1=num('fcQLower',450),q2=num('fcQFlood',600),z0=num('fcCurrentLevel',370),zf=num('fcFloodLevel',370),zt=num('fcTargetLevel',379.5),zmax=num('fcMaxLevel',380);
+    const q1=num('fcQLower',450),q2=num('fcQFlood',600),z0=num('fcCurrentLevel',370),zf=num('fcFloodLevel',368),zt=num('fcTargetLevel',379.5),zmax=num('fcMaxLevel',380);
     if(q2<=q1)throw new Error('Ngưỡng bắt đầu cắt lũ phải lớn hơn ngưỡng hạ hồ.');
     if(zf>z0)throw new Error('Mực nước đón lũ không được cao hơn mực nước hồ đầu kỳ.');
     if(zt<=zf)throw new Error('Mực nước mục tiêu phải cao hơn mực nước đón lũ.');
@@ -34407,7 +34484,7 @@ ${conclusion} Khi Q về thực tế hoặc chuỗi dự báo thay đổi đáng
 
     const qLower=num('fcQLower',450),
           qFlood=num('fcQFlood',600),
-          zFlood=num('fcFloodLevel',370),
+          zFlood=num('fcFloodLevel',368),
           zTarget=num('fcTargetLevel',379.5),
           zMax=num('fcMaxLevel',380),
           tol=num('fcLevelTolerance',0.02);
@@ -34762,7 +34839,7 @@ ${conclusion} Khi Q về thực tế hoặc chuỗi dự báo thay đổi đáng
     const sourceName = dataset.name || dataset.sourceId || 'Nguồn chưa xác định';
 
     const z0 = num('fcCurrentLevel',370);
-    const zFlood = num('fcFloodLevel',370);
+    const zFlood = num('fcFloodLevel',368);
     const zTarget = num('fcTargetLevel',379.5);
     const zMax = num('fcMaxLevel',380);
     const qLower = num('fcQLower',450);
@@ -35059,7 +35136,7 @@ ${conclusion} Khi Q về thực tế hoặc chuỗi dự báo thay đổi đáng
       ['Quy mô lũ giả định', `${clamp(num('fcInflowFactor',100),50,150)}% so với sự kiện gốc`],
       ['Mực nước hồ đầu kỳ', `${fmt(num('fcCurrentLevel',370),2)} m`],
       ['Dung tích hồ đầu kỳ', `${fmt(volumeFromLevel(num('fcCurrentLevel',370)),3)} triệu m³`],
-      ['Mực nước đón lũ', `${fmt(num('fcFloodLevel',370),2)} m`],
+      ['Mực nước đón lũ', `${fmt(num('fcFloodLevel',368),2)} m`],
       ['Mực nước mục tiêu sau tích', `${fmt(num('fcTargetLevel',379.5),2)} m`],
       ['Mực nước tối đa cho phép', `${fmt(num('fcMaxLevel',380),2)} m`],
       ['Sai số duy trì mực nước', `${fmt(num('fcLevelTolerance',0.02),2)} m`],
@@ -37471,5 +37548,19 @@ function renderShadowPairChart(rows,isFair){
 })();
 </script>
 
+<script>
+  /* Mực nước đón lũ mặc định của công cụ mô phỏng theo Bảng 2 QĐ 2138 tại ngày hiện tại. */
+  (function(){
+    function setFcDefault(){
+      const el = document.getElementById("fcFloodLevel");
+      if(!el || !window.AVQD2138 || el.dataset.userEdited) return;
+      const lim = window.AVQD2138.at("AVUONG");
+      if(lim && lim.season === "FLOOD") el.value = Number(lim.receptionMax).toFixed(2);
+      el.addEventListener("input", ()=>{ el.dataset.userEdited = "1"; }, {once:true});
+    }
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", setFcDefault);
+    else setFcDefault();
+  })();
+</script>
 </body>
 </html>
