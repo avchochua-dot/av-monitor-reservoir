@@ -29021,7 +29021,8 @@ function renderAllPctt(){
       text:result.answer || "",
       html:result.answerHtml || "",
       executionNote:result.executionNote || "",
-      dataFreshness:result.dataFreshness || null,
+      // Chỉ hiện ô "Dữ liệu AI đang sử dụng" khi câu trả lời là phân tích tình huống.
+      dataFreshness:result.responseMode === "RULE_ENGINE" ? (result.dataFreshness || null) : null,
       meta:aiMeta(result)
     };
 
@@ -29050,6 +29051,29 @@ function renderAllPctt(){
     aiState.messages.push(item);
     aiAppendMessage(item);
     aiSaveState();
+  }
+
+  /*
+   * Apps Script đã tự lưu hội thoại theo sessionId, nên chỉ gửi kèm
+   * vài tin gần nhất, rút gọn, để đường link JSONP không vượt giới hạn
+   * độ dài của Google (link quá dài sẽ báo "Không tải được API AI").
+   */
+  function aiEncodePayload(payload){
+    const base = {
+      question:String(payload && payload.question || ""),
+      sessionId:String(payload && payload.sessionId || "")
+    };
+    const history = (Array.isArray(payload && payload.history) ? payload.history : [])
+      .slice(-4)
+      .map(item=>({
+        role:item && item.role === "assistant" ? "assistant" : "user",
+        text:String(item && item.text || "").slice(0,300)
+      }));
+    let encoded = encodeURIComponent(JSON.stringify(Object.assign({}, base, {history})));
+    if(encoded.length > 6000){
+      encoded = encodeURIComponent(JSON.stringify(Object.assign({}, base, {history:[]})));
+    }
+    return encoded;
   }
 
   async function aiCallExternal(payload){
@@ -29130,9 +29154,7 @@ function renderAllPctt(){
         "&callback=" +
         encodeURIComponent(callbackName) +
         "&payload=" +
-        encodeURIComponent(
-          JSON.stringify(payload)
-        ) +
+        aiEncodePayload(payload) +
         "&_=" +
         Date.now();
 
