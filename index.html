@@ -16678,8 +16678,8 @@ window.AVOperation = (function(){
 
     <div class="stx-card stx-controls">
       <div class="stx-inputs">
-        <label class="stx-field">Mực nước hồ (m)<input id="stx-mnh" type="number" step="0.01" min="363" max="381.2" value="380.00" inputmode="decimal"></label>
-        <label class="stx-field stx-range">Kéo chọn nhanh ▽370,00 – ▽381,20<input id="stx-mnhR" type="range" min="370" max="381.2" step="0.1" value="380"></label>
+        <label class="stx-field">Mực nước hồ (m)<input id="stx-mnh" type="number" step="0.01" min="363" max="382.5" value="380.00" inputmode="decimal"></label>
+        <label class="stx-field stx-range">Kéo chọn nhanh ▽370,00 – ▽382,50<input id="stx-mnhR" type="range" min="370" max="382.5" step="0.1" value="380"></label>
       </div>
       <div class="stx-kpis">
         <div class="stx-kpi"><span>Cột nước trên ngưỡng</span><b id="stx-kH">-</b></div>
@@ -16846,16 +16846,16 @@ function drawStepChart(){
   $('#stx-lgStep').innerHTML='<span><i style="background:'+C1+'"></i>Tính lại</span>'+(isExact()&&$('#stx-showOld').checked?'<span><i class="dot" style="background:'+C2+'"></i>Bảng gốc (chấm to: lệch trên 2 %)</span>':'');
   $('#stx-cStepT').textContent='Lưu lượng xả theo bước mở · MNH ▽'+nf(Z,2);
 }
-function capSeries(){const out=[];for(let z=365;z<=381.2001;z+=0.2)out.push([z,3*qFull(z-D.SILL)]);return out;}
+function capSeries(){const out=[];for(let z=365;z<=382.5001;z+=0.25)out.push([z,3*qFull(z-D.SILL)]);return out;}
 function drawCapChart(){
   const svg=$('#stx-svgCap'); svg.innerHTML=''; const W=svg.clientWidth||420, Hh=240, m={l:46,r:12,t:10,b:28};
   svg.setAttribute('viewBox','0 0 '+W+' '+Hh);
-  const S=capSeries(), z0=365, z1=381.2, ymax=niceMax(S[S.length-1][1]);
+  const S=capSeries(), z0=365, z1=382.5, ymax=niceMax(S[S.length-1][1]);
   const x=z=>m.l+(z-z0)/(z1-z0)*(W-m.l-m.r), y=v=>Hh-m.b-(v/ymax)*(Hh-m.t-m.b);
   const gr=el('g',{class:'stx-gridg'},svg), ax=el('g',{class:'stx-axis'},svg);
   for(let i=0;i<=4;i++){const v=ymax*i/4;el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},gr);const t=el('text',{x:m.l-6,y:y(v)+3.5,'text-anchor':'end'},ax);t.textContent=nf(v);}
   for(let z=366;z<=380;z+=2){const t=el('text',{x:x(z),y:Hh-m.b+15,'text-anchor':'middle'},ax);t.textContent=z;}
-  [[380,'MNDBT',24],[381.2,'MNGC',10]].forEach(([z,l,dy])=>{el('line',{x1:x(z),x2:x(z),y1:m.t,y2:Hh-m.b,stroke:'#94a3b8','stroke-dasharray':'3 3'},svg);const t=el('text',{x:x(z)-3,y:m.t+dy,'text-anchor':'end',style:'font-size:10px;fill:#64748b'},svg);t.textContent=l;});
+  [[380,'MNDBT',34],[381.2,'MNGC',22],[382.2,'MNLKT',10]].forEach(([z,l,dy])=>{el('line',{x1:x(z),x2:x(z),y1:m.t,y2:Hh-m.b,stroke:'#94a3b8','stroke-dasharray':'3 3'},svg);const t=el('text',{x:x(z)-3,y:m.t+dy,'text-anchor':'end',style:'font-size:10px;fill:#64748b'},svg);t.textContent=l;});
   el('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:'#cbd5e1'},svg);
   el('path',{d:S.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(''),fill:'none',stroke:C1,'stroke-width':2},svg);
   if(Z>=z0&&Z<=z1){const q=3*qFull(H);el('circle',{cx:x(Z),cy:y(q),r:5,fill:C1,stroke:'#fff','stroke-width':2},svg);const t=el('text',{x:x(Z)-8,y:y(q)-9,'text-anchor':'end',style:'font-size:11px;font-weight:600;fill:#0f172a'},svg);t.textContent='▽'+nf(Z,2)+': '+nf(q,2)+' m³/s';}
@@ -16869,8 +16869,8 @@ function drawCapChart(){
 }
 
 /* ---------- các tab tra cứu ---------- */
-function setZ(v,from){ v=Number(String(v).replace(',','.')); if(!isFinite(v))return; Z=Math.max(363,Math.min(381.2,v)); H=Z-D.SILL; zi=nearZi(Z); selStep=-1;
-  if(from!=='n')$('#stx-mnh').value=Z.toFixed(2); if(from!=='r')$('#stx-mnhR').value=Math.max(370,Math.min(381.2,Z));
+function setZ(v,from){ v=Number(String(v).replace(',','.')); if(!isFinite(v))return; Z=Math.max(363,Math.min(382.5,v)); H=Z-D.SILL; zi=nearZi(Z); selStep=-1;
+  if(from!=='n')$('#stx-mnh').value=Z.toFixed(2); if(from!=='r')$('#stx-mnhR').value=Math.max(370,Math.min(382.5,Z));
   $('#stx-kH').textContent=nf(Math.max(0,H),2)+' m'; $('#stx-kV').textContent=nf(vol(Z),2)+' triệu m³'; $('#stx-kQ').textContent=nf(3*qFull(Math.max(0,H)),2)+' m³/s';
   renderSeq(); renderByQ(); renderByA(); }
 function seqNote(){ const zt=D.Z[zi], out=Math.abs(zt-Z)>0.051;
@@ -16948,13 +16948,13 @@ function cBarChart(c,X,Y,W,Hh,s){
   [[C1,'Tính lại',0]].concat(isExact()?[[C2,'Bảng gốc (chấm to: lệch trên 2 %)',1]]:[]).forEach(([col,t,dot])=>{c.fillStyle=col;if(dot){c.beginPath();c.arc(lx+6*s,Y+Hh+2*s,5*s,0,7);c.fill();}else{rr(c,lx,Y+Hh-4*s,12*s,12*s,3*s);c.fill();}c.fillStyle='#475569';c.fillText(t,lx+18*s,Y+Hh+6*s);lx+=c.measureText(t).width+44*s;});
 }
 function cCapChart(c,X,Y,W,Hh,s){
-  const S=capSeries(), z0=365, z1=381.2, ymax=niceMax(S[S.length-1][1]), m={l:70*s,r:12*s,t:34*s,b:36*s};
+  const S=capSeries(), z0=365, z1=382.5, ymax=niceMax(S[S.length-1][1]), m={l:70*s,r:12*s,t:34*s,b:36*s};
   c.fillStyle='#0f172a';c.font='700 '+(15*s)+'px Segoe UI,Arial,sans-serif';c.fillText('Khả năng xả tối đa theo MNH (m³/s)',X,Y+16*s);
   const pw=W-m.l-m.r, ph=Hh-m.t-m.b, x=z=>X+m.l+(z-z0)/(z1-z0)*pw, y=v=>Y+Hh-m.b-v/ymax*ph;
   c.font=(11*s)+'px Segoe UI,Arial,sans-serif';c.textAlign='right';
   for(let i=0;i<=4;i++){const v=ymax*i/4;c.strokeStyle='#eef2f7';c.lineWidth=1*s;c.beginPath();c.moveTo(X+m.l,y(v));c.lineTo(X+W-m.r,y(v));c.stroke();c.fillStyle='#64748b';c.fillText(nf(v),X+m.l-8*s,y(v)+4*s);}
   c.textAlign='center';for(let z=366;z<=380;z+=2)c.fillText(z,x(z),Y+Hh-m.b+16*s);
-  c.setLineDash([4*s,4*s]);c.strokeStyle='#94a3b8';[[380,'MNDBT',28],[381.2,'MNGC',12]].forEach(([z,l,dy])=>{c.beginPath();c.moveTo(x(z),Y+m.t);c.lineTo(x(z),Y+Hh-m.b);c.stroke();c.textAlign='right';c.fillStyle='#64748b';c.fillText(l,x(z)-4*s,Y+m.t+dy*s);});c.setLineDash([]);
+  c.setLineDash([4*s,4*s]);c.strokeStyle='#94a3b8';[[380,'MNDBT',40],[381.2,'MNGC',26],[382.2,'MNLKT',12]].forEach(([z,l,dy])=>{c.beginPath();c.moveTo(x(z),Y+m.t);c.lineTo(x(z),Y+Hh-m.b);c.stroke();c.textAlign='right';c.fillStyle='#64748b';c.fillText(l,x(z)-4*s,Y+m.t+dy*s);});c.setLineDash([]);
   c.strokeStyle=C1;c.lineWidth=2*s;c.beginPath();S.forEach((p,i)=>i?c.lineTo(x(p[0]),y(p[1])):c.moveTo(x(p[0]),y(p[1])));c.stroke();
   if(Z>=z0){const q=3*qFull(H);c.fillStyle=C1;c.strokeStyle='#fff';c.lineWidth=2*s;c.beginPath();c.arc(x(Z),y(q),5*s,0,7);c.fill();c.stroke();c.fillStyle='#0f172a';c.font='600 '+(12*s)+'px Segoe UI,Arial,sans-serif';c.textAlign='right';c.fillText('▽'+nf(Z,2)+': '+nf(q,2)+' m³/s',x(Z)-10*s,y(q)-10*s);}
   c.textAlign='left';
