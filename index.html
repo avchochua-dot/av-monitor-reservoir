@@ -11474,7 +11474,7 @@ body.avdam-presenting{overflow:hidden}
 #stx-toast.on{opacity:1}
 @media(max-width:1100px){#tab-spilltable .stx-charts{grid-template-columns:1fr}#tab-spilltable .stx-actions{margin-left:0}}
 @media(max-width:760px){#tab-spilltable .stx-grid2{grid-template-columns:1fr}#tab-spilltable .stx-range input{width:100%}#tab-spilltable .stx-range{flex:1 1 100%}#tab-spilltable .stx-hero-main{align-items:flex-start}#tab-spilltable .stx-logo{width:64px;height:46px}#tab-spilltable .stx-kpi{flex:1 1 140px;min-width:0}}
-.nav-link[data-tab="spilltable"]::after{content:"Tra" !important;right:13px !important;padding:6px 10px !important;border-radius:999px !important;background:#eef4ff !important;color:#2563eb !important;font-size:11px !important;font-weight:1000 !important;transform:translateY(-50%) !important}
+.nav-link[data-tab="spilltable"]::after{content:none !important;display:none !important;right:13px !important;padding:6px 10px !important;border-radius:999px !important;background:#eef4ff !important;color:#2563eb !important;font-size:11px !important;font-weight:1000 !important;transform:translateY(-50%) !important}
 </style>
 
 </head>
@@ -16668,9 +16668,9 @@ window.AVOperation = (function(){
       <div class="stx-hero-main">
         <div class="stx-logo" id="stx-logoBox"><img id="stx-logoImg" alt="Logo AVC"><span class="stx-badge-logo">AVC</span></div>
         <div>
-          <span class="stx-eyebrow">ĐẬP TRÀN 3 KHOANG × 14 M · NGƯỠNG ▽363,0</span>
+          <span class="stx-eyebrow">ĐẬP TRÀN 3 KHOANG × 14 M · NGƯỠNG ▽363,00</span>
           <h2>Bảng tra lưu lượng xả tràn</h2>
-          <p>Tra trình tự mở 3 van cung theo mực nước hồ, tra bước mở theo lưu lượng cần xả, tính Q theo độ mở từng cửa. Lưu lượng được tính lại theo một bộ hệ số thống nhất, có đối chiếu bảng tra gốc ▽370–▽380,2.</p>
+          <p>Tra trình tự mở 3 van cung theo mực nước hồ, tra bước mở theo lưu lượng cần xả, tính Q theo độ mở từng cửa. Lưu lượng được tính lại theo một bộ hệ số thống nhất, có đối chiếu bảng tra gốc ▽370,00–▽380,20.</p>
         </div>
       </div>
       <span class="spill-badge">Tính sẵn trong trình duyệt · không cần mạng</span>
@@ -16679,7 +16679,7 @@ window.AVOperation = (function(){
     <div class="stx-card stx-controls">
       <div class="stx-inputs">
         <label class="stx-field">Mực nước hồ (m)<input id="stx-mnh" type="number" step="0.01" min="363" max="381.2" value="380.00" inputmode="decimal"></label>
-        <label class="stx-field stx-range">Kéo chọn nhanh ▽370 – ▽381,2<input id="stx-mnhR" type="range" min="370" max="381.2" step="0.1" value="380"></label>
+        <label class="stx-field stx-range">Kéo chọn nhanh ▽370,00 – ▽381,20<input id="stx-mnhR" type="range" min="370" max="381.2" step="0.1" value="380"></label>
       </div>
       <div class="stx-kpis">
         <div class="stx-kpi"><span>Cột nước trên ngưỡng</span><b id="stx-kH">-</b></div>
@@ -16753,11 +16753,11 @@ window.AVOperation = (function(){
     <section class="stx-card stx-panel" id="stx-p-meth" hidden>
       <div class="spill-card-head"><b>Phương pháp tính lại</b></div>
       <div class="stx-text">
-      <p>Bảng gốc (file <code>BAng_tra_do_mo_370final.xls</code>) tính lưu lượng ở các mực nước chẵn mét ▽370, 371, …, 380 rồi nội suy tuyến tính cho các mực nước lẻ 0,1 m. Khi phân tích ngược, phần lớn bảng theo đúng công thức chảy dưới cửa van với một đường hệ số μ phụ thuộc a/H, nhưng ở một số mốc mét chẵn có giá trị bị nhập sai rồi lan ra cả dải 1 m khi nội suy (ví dụ ▽376,0 bước 38 ghi 980 m³/s, nhỏ hơn cả bước 37 là 1.443 m³/s; ▽373,0 bước 50 ghi 2.494 m³/s, lớn hơn cả bước 51 là 1.908 m³/s).</p>
+      <p>Bảng gốc (file <code>BAng_tra_do_mo_370final.xls</code>) tính lưu lượng ở các mực nước chẵn mét ▽370, 371, …, 380 rồi nội suy tuyến tính cho các mực nước lẻ 0,1 m. Khi phân tích ngược, phần lớn bảng theo đúng công thức chảy dưới cửa van với một đường hệ số μ phụ thuộc a/H, nhưng ở một số mốc mét chẵn có giá trị bị nhập sai rồi lan ra cả dải 1 m khi nội suy (ví dụ ▽376,00 bước 38 ghi 980 m³/s, nhỏ hơn cả bước 37 là 1.443 m³/s; ▽373,00 bước 50 ghi 2.494 m³/s, lớn hơn cả bước 51 là 1.908 m³/s).</p>
       <p>Trang này tính lại toàn bộ bằng một bộ hệ số thống nhất, tính trực tiếp cho từng mực nước, giữ nguyên trình tự mở các bước của bảng gốc:</p>
       <ul>
         <li>Cột nước: <b>H = MNH − 363,0</b> (ngưỡng tràn), bề rộng một khoang <b>b = 14 m</b>, g = 9,81 m/s².</li>
-        <li>Cửa mở một phần, a ≤ 0,70·H: <b>Q₁ = μ(a/H) · b · a · √(2g(H − a/2))</b>; đường μ(a/H) dựng lại từ các mốc nhất quán ▽370–▽377 của bảng gốc.</li>
+        <li>Cửa mở một phần, a ≤ 0,70·H: <b>Q₁ = μ(a/H) · b · a · √(2g(H − a/2))</b>; đường μ(a/H) dựng lại từ các mốc nhất quán ▽370,00–▽377 của bảng gốc.</li>
         <li>0,70·H &lt; a &lt; H: chuyển tuyến tính sang chảy tự do; a ≥ H hoặc “mở hoàn toàn”: <b>Q₁ = m(H) · b · √(2g) · H<sup>1,5</sup></b>, với <b id="stx-mForm"></b>.</li>
         <li>Tổng lưu lượng = tổng của 3 cửa.</li>
       </ul>
@@ -16834,7 +16834,7 @@ function drawStepChart(){
   const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:Hh-m.t-m.b,fill:'transparent'},svg);
   hit.addEventListener('mousemove',e=>{const pt=svg.getBoundingClientRect(),sx=(e.clientX-pt.left)*W/pt.width,k=Math.max(1,Math.min(n,Math.round((sx-m.l)/((W-m.l-m.r)/n)+0.5))),r=rows[k-1];
     hl.setAttribute('x',x(k)-bw/2-1);hl.setAttribute('opacity',0.06);
-    tip.innerHTML='<b>Bước '+k+'</b> · '+r.op.map(opTxt).join(' / ')+' m<br>Tính lại: <b>'+nf(r.q,1)+'</b> m³/s'+(r.qo!==null?'<br>Bảng gốc: '+nf(r.qo,1)+' ('+(r.dp>0?'+':'')+nf(r.dp,1)+' %)':'');
+    tip.innerHTML='<b>Bước '+k+'</b> · '+r.op.map(opTxt).join(' / ')+' m<br>Tính lại: <b>'+nf(r.q,2)+'</b> m³/s'+(r.qo!==null?'<br>Bảng gốc: '+nf(r.qo,2)+' ('+(r.dp>0?'+':'')+nf(r.dp,1)+' %)':'');
     tip.style.left=(x(k)*pt.width/W+(pt.left-box.getBoundingClientRect().left))+'px';tip.style.top=(y(Math.max(r.q,r.qo||0))*pt.height/Hh+(pt.top-box.getBoundingClientRect().top))+'px';tip.style.opacity=1;});
   hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;hl.setAttribute('opacity',0);});
   $('#stx-lgStep').innerHTML='<span><i style="background:'+C1+'"></i>Tính lại</span>'+(isExact()&&$('#stx-showOld').checked?'<span><i class="dot" style="background:'+C2+'"></i>Bảng gốc (chấm to: lệch trên 2 %)</span>':'');
@@ -16852,12 +16852,12 @@ function drawCapChart(){
   [[380,'MNDBT',24],[381.2,'MNGC',10]].forEach(([z,l,dy])=>{el('line',{x1:x(z),x2:x(z),y1:m.t,y2:Hh-m.b,stroke:'#94a3b8','stroke-dasharray':'3 3'},svg);const t=el('text',{x:x(z)-3,y:m.t+dy,'text-anchor':'end',style:'font-size:10px;fill:#64748b'},svg);t.textContent=l;});
   el('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:'#cbd5e1'},svg);
   el('path',{d:S.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(''),fill:'none',stroke:C1,'stroke-width':2},svg);
-  if(Z>=z0&&Z<=z1){const q=3*qFull(H);el('circle',{cx:x(Z),cy:y(q),r:5,fill:C1,stroke:'#fff','stroke-width':2},svg);const t=el('text',{x:x(Z)-8,y:y(q)-9,'text-anchor':'end',style:'font-size:11px;font-weight:600;fill:#0f172a'},svg);t.textContent='▽'+nf(Z,2)+': '+nf(q)+' m³/s';}
+  if(Z>=z0&&Z<=z1){const q=3*qFull(H);el('circle',{cx:x(Z),cy:y(q),r:5,fill:C1,stroke:'#fff','stroke-width':2},svg);const t=el('text',{x:x(Z)-8,y:y(q)-9,'text-anchor':'end',style:'font-size:11px;font-weight:600;fill:#0f172a'},svg);t.textContent='▽'+nf(Z,2)+': '+nf(q,2)+' m³/s';}
   const tip=$('#stx-tipCap'), box=$('#stx-cCap'), cross=el('line',{y1:m.t,y2:Hh-m.b,stroke:'#0f172a','stroke-opacity':0,'stroke-width':1},svg), dot=el('circle',{r:4,fill:C1,stroke:'#fff','stroke-width':2,opacity:0},svg);
   const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:Hh-m.t-m.b,fill:'transparent'},svg);
   hit.addEventListener('mousemove',e=>{const pt=svg.getBoundingClientRect(),sx=(e.clientX-pt.left)*W/pt.width,z=Math.round((z0+(sx-m.l)/(W-m.l-m.r)*(z1-z0))*10)/10,q=3*qFull(z-D.SILL);
     cross.setAttribute('x1',x(z));cross.setAttribute('x2',x(z));cross.setAttribute('stroke-opacity',.25);dot.setAttribute('cx',x(z));dot.setAttribute('cy',y(q));dot.setAttribute('opacity',1);
-    tip.innerHTML='MNH <b>▽'+nf(z,1)+'</b><br>Q tối đa: <b>'+nf(q)+'</b> m³/s<br>V = '+nf(vol(z),2)+' triệu m³';
+    tip.innerHTML='MNH <b>▽'+nf(z,2)+'</b><br>Q tối đa: <b>'+nf(q,2)+'</b> m³/s<br>V = '+nf(vol(z),2)+' triệu m³';
     tip.style.left=(x(z)*pt.width/W+(pt.left-box.getBoundingClientRect().left))+'px';tip.style.top=(y(q)*pt.height/Hh+(pt.top-box.getBoundingClientRect().top))+'px';tip.style.opacity=1;});
   hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;cross.setAttribute('stroke-opacity',0);dot.setAttribute('opacity',0);});
 }
@@ -16865,10 +16865,10 @@ function drawCapChart(){
 /* ---------- các tab tra cứu ---------- */
 function setZ(v,from){ v=Number(String(v).replace(',','.')); if(!isFinite(v))return; Z=Math.max(363,Math.min(381.2,v)); H=Z-D.SILL; zi=nearZi(Z); selStep=-1;
   if(from!=='n')$('#stx-mnh').value=Z.toFixed(2); if(from!=='r')$('#stx-mnhR').value=Math.max(370,Math.min(381.2,Z));
-  $('#stx-kH').textContent=nf(Math.max(0,H),2)+' m'; $('#stx-kV').textContent=nf(vol(Z),2)+' triệu m³'; $('#stx-kQ').textContent=nf(3*qFull(Math.max(0,H)))+' m³/s';
+  $('#stx-kH').textContent=nf(Math.max(0,H),2)+' m'; $('#stx-kV').textContent=nf(vol(Z),2)+' triệu m³'; $('#stx-kQ').textContent=nf(3*qFull(Math.max(0,H)),2)+' m³/s';
   renderSeq(); renderByQ(); renderByA(); }
 function seqNote(){ const zt=D.Z[zi], out=Math.abs(zt-Z)>0.051;
-  return 'Trình tự các bước lấy theo bảng mực nước ▽'+nf(zt,1)+(out?' (gần nhất; MNH ▽'+nf(Z,2)+' nằm ngoài dải ▽370–▽380,2 của bảng trình tự)':'')+'. Lưu lượng tính tại đúng MNH ▽'+nf(Z,2)+'.'; }
+  return 'Trình tự các bước lấy theo bảng mực nước ▽'+nf(zt,2)+(out?' (gần nhất; MNH ▽'+nf(Z,2)+' nằm ngoài dải ▽370,00–▽380,20 của bảng trình tự)':'')+'. Lưu lượng tính tại đúng MNH ▽'+nf(Z,2)+'.'; }
 function renderSeq(){
   const old=$('#stx-showOld').checked, exact=isExact();
   $('#stx-seqTitle').textContent='Trình tự mở các van cung tại MNH ▽'+nf(Z,2)+' m';
@@ -16877,30 +16877,30 @@ function renderSeq(){
   $('#stx-seqTab thead').innerHTML='<tr><th>Bước</th><th>Cửa 1 (m)</th><th>Cửa 2 (m)</th><th>Cửa 3 (m)</th><th>Q 3 cửa (m³/s)</th>'+(old&&exact?'<th>Bảng gốc (m³/s)</th><th>Chênh</th>':'')+'</tr>';
   $('#stx-seqTab tbody').innerHTML='<tr><td>0</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,0</td>'+(old&&exact?'<td>–</td><td></td>':'')+'</tr>'+stepRows().map(r=>{
     let cls=r.op.every(a=>a===FULL)?'full':'',extra='';
-    if(old&&r.qo!==null){if(Math.abs(r.dp)>5)cls+=' d5';else if(Math.abs(r.dp)>2)cls+=' d2';extra='<td>'+nf(r.qo,1)+'</td><td class="dif">'+(r.dp>0?'+':'')+nf(r.dp,1)+' %</td>';}
-    return '<tr class="'+cls+'"><td>'+r.k+'</td>'+r.op.map(a=>'<td class="op">'+opTxt(a)+'</td>').join('')+'<td><b>'+nf(r.q,1)+'</b></td>'+extra+'</tr>';}).join('');
+    if(old&&r.qo!==null){if(Math.abs(r.dp)>5)cls+=' d5';else if(Math.abs(r.dp)>2)cls+=' d2';extra='<td>'+nf(r.qo,2)+'</td><td class="dif">'+(r.dp>0?'+':'')+nf(r.dp,1)+' %</td>';}
+    return '<tr class="'+cls+'"><td>'+r.k+'</td>'+r.op.map(a=>'<td class="op">'+opTxt(a)+'</td>').join('')+'<td><b>'+nf(r.q,2)+'</b></td>'+extra+'</tr>';}).join('');
   drawStepChart(); drawCapChart();
 }
 function renderByQ(){
   const need=Number($('#stx-qNeed').value)||0, rows=stepRows(); let k=rows.findIndex(r=>r.q>=need-1e-6);
   const res=$('#stx-byqRes');
   if(need<=0)res.innerHTML='Nhập lưu lượng cần xả.';
-  else if(k<0){res.innerHTML='Ở MNH ▽'+nf(Z,2)+', mở hoàn toàn cả 3 cửa chỉ xả được khoảng <b>'+nf(rows[rows.length-1].q)+' m³/s</b>, nhỏ hơn lưu lượng cần xả.';k=rows.length-1;}
-  else{const r=rows[k];res.innerHTML='Bước <b>'+r.k+'</b>: cửa 1 <b>'+opTxt(r.op[0])+'</b>, cửa 2 <b>'+opTxt(r.op[1])+'</b>, cửa 3 <b>'+opTxt(r.op[2])+'</b> → Q = <b>'+nf(r.q,1)+' m³/s</b>'+(k>0?' (bước '+(k)+' xả '+nf(rows[k-1].q,1)+' m³/s)':'')+'.';}
+  else if(k<0){res.innerHTML='Ở MNH ▽'+nf(Z,2)+', mở hoàn toàn cả 3 cửa chỉ xả được khoảng <b>'+nf(rows[rows.length-1].q,2)+' m³/s</b>, nhỏ hơn lưu lượng cần xả.';k=rows.length-1;}
+  else{const r=rows[k];res.innerHTML='Bước <b>'+r.k+'</b>: cửa 1 <b>'+opTxt(r.op[0])+'</b>, cửa 2 <b>'+opTxt(r.op[1])+'</b>, cửa 3 <b>'+opTxt(r.op[2])+'</b> → Q = <b>'+nf(r.q,2)+' m³/s</b>'+(k>0?' (bước '+(k)+' xả '+nf(rows[k-1].q,2)+' m³/s)':'')+'.';}
   $('#stx-byqTab thead').innerHTML='<tr><th>Bước</th><th>Cửa 1</th><th>Cửa 2</th><th>Cửa 3</th><th>Q 3 cửa (m³/s)</th></tr>';
   const lo=Math.max(0,k-3),hi=Math.min(rows.length,k+4);
-  $('#stx-byqTab tbody').innerHTML=rows.slice(lo,hi).map((r,j)=>'<tr class="'+(lo+j===k&&need>0?'sel':'')+'"><td>'+r.k+'</td>'+r.op.map(a=>'<td>'+opTxt(a)+'</td>').join('')+'<td>'+nf(r.q,1)+'</td></tr>').join('');
+  $('#stx-byqTab tbody').innerHTML=rows.slice(lo,hi).map((r,j)=>'<tr class="'+(lo+j===k&&need>0?'sel':'')+'"><td>'+r.k+'</td>'+r.op.map(a=>'<td>'+opTxt(a)+'</td>').join('')+'<td>'+nf(r.q,2)+'</td></tr>').join('');
 }
 function aVal(i){return $('#stx-f'+i).checked?FULL:Math.max(0,Number(String($('#stx-a'+i).value).replace(',','.'))||0);}
 function renderByA(){
   const ops=[1,2,3].map(aVal).map(a=>a>=99?FULL:a), per=ops.map(a=>q1(a,H)), tot=per.reduce((t,v)=>t+v,0);
   const step=D.OP[zi].findIndex(op=>op.every((a,i)=>Math.abs(a-ops[i])<1e-9));
-  $('#stx-byaRes').innerHTML='Tổng lưu lượng 3 cửa tại MNH ▽'+nf(Z,2)+': <b>'+nf(tot,1)+' m³/s</b>'+(step>=0?' · trùng bước '+(step+1)+' của trình tự mở':' · tổ hợp này không nằm trong trình tự mở');
-  $('#stx-byaTab tbody').innerHTML=ops.map((a,i)=>{const [rg,cf]=regime(a,H);return '<tr><td>'+(i+1)+'</td><td>'+opTxt(a)+'</td><td>'+(a===FULL?'–':nf(a/H,3))+'</td><td style="text-align:left">'+rg+'</td><td>'+cf+'</td><td><b>'+nf(per[i],1)+'</b></td></tr>';}).join('');
+  $('#stx-byaRes').innerHTML='Tổng lưu lượng 3 cửa tại MNH ▽'+nf(Z,2)+': <b>'+nf(tot,2)+' m³/s</b>'+(step>=0?' · trùng bước '+(step+1)+' của trình tự mở':' · tổ hợp này không nằm trong trình tự mở');
+  $('#stx-byaTab tbody').innerHTML=ops.map((a,i)=>{const [rg,cf]=regime(a,H);return '<tr><td>'+(i+1)+'</td><td>'+opTxt(a)+'</td><td>'+(a===FULL?'–':nf(a/H,3))+'</td><td style="text-align:left">'+rg+'</td><td>'+cf+'</td><td><b>'+nf(per[i],2)+'</b></td></tr>';}).join('');
 }
 function renderVol(){
   const V=Number($('#stx-vIn').value), z=zOfV(V); $('#stx-vRes').innerHTML=z===null?'Ngoài phạm vi đường dung tích.':'V = '+nf(V,2)+' triệu m³ ↔ MNH ≈ <b>▽'+nf(z,2)+' m</b>';
-  const rows=[];for(let i=0;i<D.V.length;i+=10){const z1=D.VZ0+i*D.VD,j=i+5,z2=D.VZ0+j*D.VD;rows.push('<tr><td>'+nf(z1,1)+'</td><td>'+nf(D.V[i],2)+'</td><td>'+(j<D.V.length?nf(z2,1):'')+'</td><td>'+(j<D.V.length?nf(D.V[j],2):'')+'</td></tr>');}
+  const rows=[];for(let i=0;i<D.V.length;i+=10){const z1=D.VZ0+i*D.VD,j=i+5,z2=D.VZ0+j*D.VD;rows.push('<tr><td>'+nf(z1,2)+'</td><td>'+nf(D.V[i],2)+'</td><td>'+(j<D.V.length?nf(z2,2):'')+'</td><td>'+(j<D.V.length?nf(D.V[j],2):'')+'</td></tr>');}
   $('#stx-vTab tbody').innerHTML=rows.join('');
 }
 let ALL=null;
@@ -16911,14 +16911,14 @@ function renderMeth(){
   $('#stx-muTab tbody').innerHTML=rows.join('');
   const all=allRows(),n=all.length,c=t=>all.filter(x=>Math.abs(x.dp)<=t).length/n*100;
   $('#stx-cmpBox').innerHTML='<p>'+n.toLocaleString('vi-VN')+' dòng (103 mực nước × các bước): trùng trong 0,5 %: <b>'+nf(c(0.5),1)+' %</b> · trong 1 %: <b>'+nf(c(1),1)+' %</b> · trong 2 %: <b>'+nf(c(2),1)+' %</b> · lệch trên 5 %: <b>'+all.filter(x=>Math.abs(x.dp)>5).length+'</b> dòng.</p>';
-  $('#stx-badTab tbody').innerHTML=[...all].sort((a,b)=>Math.abs(b.dp)-Math.abs(a.dp)).slice(0,60).map(x=>'<tr class="'+(Math.abs(x.dp)>5?'d5':'d2')+'"><td>▽'+nf(x.z,1)+'</td><td>'+x.k+'</td><td>'+x.op.map(opTxt).join(' / ')+'</td><td>'+nf(x.qo,1)+'</td><td>'+nf(x.q,1)+'</td><td class="dif">'+(x.dp>0?'+':'')+nf(x.dp,1)+' %</td></tr>').join('');
+  $('#stx-badTab tbody').innerHTML=[...all].sort((a,b)=>Math.abs(b.dp)-Math.abs(a.dp)).slice(0,60).map(x=>'<tr class="'+(Math.abs(x.dp)>5?'d5':'d2')+'"><td>▽'+nf(x.z,2)+'</td><td>'+x.k+'</td><td>'+x.op.map(opTxt).join(' / ')+'</td><td>'+nf(x.qo,2)+'</td><td>'+nf(x.q,2)+'</td><td class="dif">'+(x.dp>0?'+':'')+nf(x.dp,1)+' %</td></tr>').join('');
 }
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
 const stamp=()=>{const d=new Date(),p=v=>String(v).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+' '+p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear();};
 const fileTag=()=>'MNH_'+Z.toFixed(2).replace('.',',');
 function csv(){
   const lines=['Bước;Cửa 1 (m);Cửa 2 (m);Cửa 3 (m);Q 3 cửa tính lại (m³/s);Q bảng gốc (m³/s)'];
-  stepRows().forEach(r=>lines.push([r.k].concat(r.op.map(a=>a===FULL?'Mở hoàn toàn':String(a).replace('.',','))).concat([r.q.toFixed(1).replace('.',','),r.qo!==null?String(r.qo).replace('.',','):'']).join(';')));
+  stepRows().forEach(r=>lines.push([r.k].concat(r.op.map(a=>a===FULL?'Mở hoàn toàn':String(a).replace('.',','))).concat([r.q.toFixed(2).replace('.',','),r.qo!==null?String(r.qo).replace('.',','):'']).join(';')));
   download(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'Bang_tra_xa_tran_'+fileTag()+'.csv');
 }
 
@@ -16950,7 +16950,7 @@ function cCapChart(c,X,Y,W,Hh,s){
   c.textAlign='center';for(let z=366;z<=380;z+=2)c.fillText(z,x(z),Y+Hh-m.b+16*s);
   c.setLineDash([4*s,4*s]);c.strokeStyle='#94a3b8';[[380,'MNDBT',28],[381.2,'MNGC',12]].forEach(([z,l,dy])=>{c.beginPath();c.moveTo(x(z),Y+m.t);c.lineTo(x(z),Y+Hh-m.b);c.stroke();c.textAlign='right';c.fillStyle='#64748b';c.fillText(l,x(z)-4*s,Y+m.t+dy*s);});c.setLineDash([]);
   c.strokeStyle=C1;c.lineWidth=2*s;c.beginPath();S.forEach((p,i)=>i?c.lineTo(x(p[0]),y(p[1])):c.moveTo(x(p[0]),y(p[1])));c.stroke();
-  if(Z>=z0){const q=3*qFull(H);c.fillStyle=C1;c.strokeStyle='#fff';c.lineWidth=2*s;c.beginPath();c.arc(x(Z),y(q),5*s,0,7);c.fill();c.stroke();c.fillStyle='#0f172a';c.font='600 '+(12*s)+'px Segoe UI,Arial,sans-serif';c.textAlign='right';c.fillText('▽'+nf(Z,2)+': '+nf(q)+' m³/s',x(Z)-10*s,y(q)-10*s);}
+  if(Z>=z0){const q=3*qFull(H);c.fillStyle=C1;c.strokeStyle='#fff';c.lineWidth=2*s;c.beginPath();c.arc(x(Z),y(q),5*s,0,7);c.fill();c.stroke();c.fillStyle='#0f172a';c.font='600 '+(12*s)+'px Segoe UI,Arial,sans-serif';c.textAlign='right';c.fillText('▽'+nf(Z,2)+': '+nf(q,2)+' m³/s',x(Z)-10*s,y(q)-10*s);}
   c.textAlign='left';
 }
 // dựng các trang phiếu tra; mode 'png' = một ảnh dài, 'pdf' = các trang A4
@@ -16963,11 +16963,11 @@ function buildSheets(mode){
     const lw=drawLogo(c,margin,y+24,70);
     c.fillStyle='#93c5fd';c.font='600 15px Segoe UI,Arial,sans-serif';c.fillText('CÔNG TY CỔ PHẦN THỦY ĐIỆN A VƯƠNG',margin+lw+20,y+40);
     c.fillStyle='#fff';c.font='700 25px Segoe UI,Arial,sans-serif';c.fillText('BẢNG TRA LƯU LƯỢNG XẢ TRÀN VÀ TRÌNH TỰ MỞ VAN CUNG',margin+lw+20,y+72);
-    c.fillStyle='#cbd5e1';c.font='15px Segoe UI,Arial,sans-serif';c.fillText('Đập tràn 3 khoang × 14 m · ngưỡng ▽363,0 · lưu lượng tính lại theo bộ hệ số thống nhất · xuất lúc '+stamp(),margin+lw+20,y+98);
+    c.fillStyle='#cbd5e1';c.font='15px Segoe UI,Arial,sans-serif';c.fillText('Đập tràn 3 khoang × 14 m · ngưỡng ▽363,00 · lưu lượng tính lại theo bộ hệ số thống nhất · xuất lúc '+stamp(),margin+lw+20,y+98);
     return y+118;
   }
   function kpis(c,y,w){
-    const items=[['Mực nước hồ','▽'+nf(Z,2)+' m'],['Cột nước trên ngưỡng',nf(H,2)+' m'],['Dung tích hồ',nf(vol(Z),2)+' triệu m³'],['Xả tối đa (mở hoàn toàn)',nf(3*qFull(H))+' m³/s'],['Bảng trình tự','▽'+nf(D.Z[zi],1)+' · '+rows.length+' bước']];
+    const items=[['Mực nước hồ','▽'+nf(Z,2)+' m'],['Cột nước trên ngưỡng',nf(H,2)+' m'],['Dung tích hồ',nf(vol(Z),2)+' triệu m³'],['Xả tối đa (mở hoàn toàn)',nf(3*qFull(H),2)+' m³/s'],['Bảng trình tự','▽'+nf(D.Z[zi],2)+' · '+rows.length+' bước']];
     const bw=(w-2*margin-4*14)/5;
     items.forEach(([k,v],i)=>{const x=margin+i*(bw+14);c.fillStyle='#f1f5f9';rr(c,x,y,bw,64,10);c.fill();c.fillStyle='#64748b';c.font='13px Segoe UI,Arial,sans-serif';c.fillText(k,x+14,y+24);c.fillStyle='#0f172a';c.font='700 19px Segoe UI,Arial,sans-serif';c.fillText(v,x+14,y+50);});
     return y+64;
@@ -16979,7 +16979,7 @@ function buildSheets(mode){
   function tableRow(c,y,w,r,i){
     const cw=(w-2*margin)/cols.length;
     let bg=i%2?'#f8fafc':'#ffffff'; c.fillStyle=bg;c.fillRect(margin,y,w-2*margin,rowH);
-    const vals=[String(r.k)].concat(r.op.map(opTxt)).concat([nf(r.q,1)]).concat(exact?[nf(r.qo,1),(r.dp>0?'+':'')+nf(r.dp,1)+' %']:[]);
+    const vals=[String(r.k)].concat(r.op.map(opTxt)).concat([nf(r.q,2)]).concat(exact?[nf(r.qo,2),(r.dp>0?'+':'')+nf(r.dp,1)+' %']:[]);
     if(exact&&Math.abs(r.dp)>2){c.fillStyle=Math.abs(r.dp)>5?'#fef2f2':'#fff7ed';c.fillRect(margin+cw*6,y,cw,rowH);}
     c.font='14px Segoe UI,Arial,sans-serif';c.textAlign='center';
     vals.forEach((t,j)=>{c.fillStyle=j===6&&Math.abs(r.dp)>2?(Math.abs(r.dp)>5?'#b91c1c':'#c2410c'):(t==='Mở hoàn toàn'?'#1d4ed8':'#0f172a');c.font=(j===4?'700 ':'')+'14px Segoe UI,Arial,sans-serif';c.fillText(t,margin+cw*j+cw/2,y+17);});
@@ -16996,7 +16996,7 @@ function buildSheets(mode){
     cBarChart(c,margin,y,(w-2*margin)*0.56,chartsH-20,1); cCapChart(c,margin+(w-2*margin)*0.6,y,(w-2*margin)*0.4,chartsH-20,1); y+=chartsH+30;
     if(twoCol){ // bảng chia 2 cột cho gọn ảnh
       const sub=(arr,x0,wid)=>{const cw=wid/5;c.fillStyle=NAVY;rr(c,x0,y,wid,headH,6);c.fill();c.fillStyle='#fff';c.font='600 13px Segoe UI,Arial,sans-serif';c.textAlign='center';['Bước','Cửa 1','Cửa 2','Cửa 3','Q 3 cửa (m³/s)'].forEach((t,i)=>c.fillText(t,x0+cw*i+cw/2,y+20));
-        arr.forEach((r,i)=>{const yy=y+headH+i*rowH;c.fillStyle=i%2?'#f8fafc':'#fff';c.fillRect(x0,yy,wid,rowH);[String(r.k)].concat(r.op.map(opTxt)).concat([nf(r.q,1)]).forEach((t,j)=>{c.fillStyle=t==='Mở hoàn toàn'?'#1d4ed8':'#0f172a';c.font=(j===4?'700 ':'')+'13px Segoe UI,Arial,sans-serif';c.fillText(t,x0+cw*j+cw/2,yy+17);});});c.textAlign='left';};
+        arr.forEach((r,i)=>{const yy=y+headH+i*rowH;c.fillStyle=i%2?'#f8fafc':'#fff';c.fillRect(x0,yy,wid,rowH);[String(r.k)].concat(r.op.map(opTxt)).concat([nf(r.q,2)]).forEach((t,j)=>{c.fillStyle=t==='Mở hoàn toàn'?'#1d4ed8':'#0f172a';c.font=(j===4?'700 ':'')+'13px Segoe UI,Arial,sans-serif';c.fillText(t,x0+cw*j+cw/2,yy+17);});});c.textAlign='left';};
       const wid=(w-2*margin-24)/2; sub(rows.slice(0,half),margin,wid); sub(rows.slice(half),margin+wid+24,wid);
     } else { y=tableHead(c,y,w); rows.forEach((r,i)=>{y=tableRow(c,y,w,r,i);}); }
     footer(c,w,h,0,0); return [cv];
@@ -17064,7 +17064,7 @@ const colL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65
 /* kiểu ô: 0 mặc định · 1 tiêu đề · 2 phụ đề · 3 đầu bảng · 4 chữ giữa có viền · 5 số 0,00 · 6 Q đậm 0,0 · 7 % · 8 % cam · 9 % đỏ · 10 nhãn đậm · 11 số 0,0 · 12 chữ xanh "mở hoàn toàn" · 13 số 0,0000 · 14 ghi chú nghiêng · 15 tên cty */
 const STYLES=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-<numFmts count="4"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0.0"/><numFmt numFmtId="166" formatCode="+0.0%;-0.0%;0.0%"/><numFmt numFmtId="167" formatCode="0.0000"/></numFmts>
+<numFmts count="4"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="+0.0%;-0.0%;0.0%"/><numFmt numFmtId="167" formatCode="0.0000"/></numFmts>
 <fonts count="8"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF0B2545"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF64748B"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF1D4ED8"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFC2410C"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FF1D4ED8"/><name val="Calibri"/></font></fonts>
 <fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B2545"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF7ED"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFEF2F2"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill></fills>
 <borders count="2"><border/><border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom></border></borders>
@@ -17112,21 +17112,21 @@ async function saveXlsx(){
      info.forEach(([k,v,st],i)=>R.push({r:5+i,cells:[[0,k,10],[1,null,10],[2,null,10],[3,null,10],[4,v,st]]}));
      const hr=11; R.push({r:hr,ht:32,cells:['Bước','Cửa 1 (m)','Cửa 2 (m)','Cửa 3 (m)','Q 3 cửa tính lại (m³/s)'].concat(exact?['Q bảng gốc (m³/s)','Chênh lệch bảng gốc']:[]).map((t,i)=>[i,t,3])});
      R.push({r:hr+1,cells:[[0,0,4],[1,0,5],[2,0,5],[3,0,5],[4,0,6]].concat(exact?[[5,null,4],[6,null,4]]:[])});
-     rows.forEach((r,i)=>{const cells=[[0,r.k,4]].concat(r.op.map((a,j)=>a===FULL?[j+1,'Mở hoàn toàn',12]:[j+1,a,5])).concat([[4,Math.round(r.q*10)/10,6]]);
+     rows.forEach((r,i)=>{const cells=[[0,r.k,4]].concat(r.op.map((a,j)=>a===FULL?[j+1,'Mở hoàn toàn',12]:[j+1,a,5])).concat([[4,Math.round(r.q*100)/100,6]]);
        if(exact){const ad=Math.abs(r.dp);cells.push([5,r.qo,11],[6,r.dp/100,ad>5?9:ad>2?8:7]);}R.push({r:hr+2+i,cells});});
      const last=hr+1+rows.length;
-     R.push({r:last+2,ht:48,cells:[[0,'Ghi chú: Q₁ = μ(a/H)·b·a·√(2g(H − a/2)) khi a ≤ 0,7H; 0,7H < a < H chuyển tiếp tuyến tính; mở hoàn toàn Q₁ = m(H)·b·√(2g)·H^1,5. H = MNH − 363,0 m; b = 14 m. Trình tự các bước giữ nguyên theo bảng tra gốc. Ô chênh lệch tô cam: 2–5 %, tô đỏ: trên 5 % (nghi nhập sai trong bảng gốc).',14]]});
+     R.push({r:last+2,ht:48,cells:[[0,'Ghi chú: Q₁ = μ(a/H)·b·a·√(2g(H − a/2)) khi a ≤ 0,7H; 0,7H < a < H chuyển tiếp tuyến tính; mở hoàn toàn Q₁ = m(H)·b·√(2g)·H^1,5. H = MNH − 363,00 m; b = 14 m. Trình tự các bước giữ nguyên theo bảng tra gốc. Ô chênh lệch tô cam: 2–5 %, tô đỏ: trên 5 % (nghi nhập sai trong bảng gốc).',14]]});
      sheets.push({name:'Trình tự '+nf(Z,2),xml:sheetXml(R,{widths:[9,12,12,12,22,20,20],freeze:hr+1,merges:['A5:D5','A6:D6','A7:D7','A8:D8','A9:D9','A'+(last+2)+':G'+(last+2)].concat(logo?['B1:G1','B2:G2','B3:G3']:['A1:G1','A2:G2','A3:G3']),autofilter:'A'+hr+':'+colL(exact?6:4)+last,drawing:!!logo}),logo:!!logo});}
     // Sheet 2: toàn bộ bảng tra
-    {const all=allRows(), R=titleRows('Toàn bộ bảng tra – MNH ▽370 đến ▽380,2 (bước 0,1 m)','Mỗi dòng là một bước mở; có Q bảng gốc và chênh lệch để đối chiếu',8,false);
+    {const all=allRows(), R=titleRows('Toàn bộ bảng tra – MNH ▽370,00 đến ▽380,20 (bước 0,1 m)','Mỗi dòng là một bước mở; có Q bảng gốc và chênh lệch để đối chiếu',8,false);
      R.push({r:5,ht:32,cells:['MNH (m)','Bước','Cửa 1 (m)','Cửa 2 (m)','Cửa 3 (m)','Q tính lại (m³/s)','Q bảng gốc (m³/s)','Chênh lệch'].map((t,i)=>[i,t,3])});
-     all.forEach((x,i)=>{const ad=Math.abs(x.dp);R.push({r:6+i,cells:[[0,x.z,5],[1,x.k,4]].concat(x.op.map((a,j)=>a===FULL?[j+2,'Mở hoàn toàn',12]:[j+2,a,5])).concat([[5,Math.round(x.q*10)/10,6],[6,x.qo,11],[7,x.dp/100,ad>5?9:ad>2?8:7]])});});
+     all.forEach((x,i)=>{const ad=Math.abs(x.dp);R.push({r:6+i,cells:[[0,x.z,5],[1,x.k,4]].concat(x.op.map((a,j)=>a===FULL?[j+2,'Mở hoàn toàn',12]:[j+2,a,5])).concat([[5,Math.round(x.q*100)/100,6],[6,x.qo,11],[7,x.dp/100,ad>5?9:ad>2?8:7]])});});
      sheets.push({name:'Toàn bộ bảng tra',xml:sheetXml(R,{widths:[11,8,12,12,12,18,18,14],freeze:6,merges:['A1:H1','A2:H2','A3:H3'],autofilter:'A5:H'+(5+all.length)})});}
     // Sheet 3: hệ số
     {const R=titleRows('Hệ số lưu lượng dùng để tính lại','μ(a/H) cho chảy dưới cửa van; m(H) khi mở hoàn toàn',3,false);
      R.push({r:5,ht:28,cells:[[0,'a/H',3],[1,'μ',3]]}); D.KN.forEach((k,i)=>R.push({r:6+i,cells:[[0,k,5],[1,D.MU[i],13]]}));
      const r0=7+D.KN.length; R.push({r:r0,ht:28,cells:[[0,'H (m)',3],[1,'m(H)',3],[2,'Q 3 cửa mở hoàn toàn (m³/s)',3]]});
-     for(let h=7;h<=18.2001;h+=1){const hh=Math.round(h*10)/10;R.push({r:r0+1+Math.round(hh-7),cells:[[0,hh,5],[1,mH(hh),13],[2,Math.round(3*qFull(hh)),11]]});}
+     for(let h=7;h<=18.2001;h+=1){const hh=Math.round(h*10)/10;R.push({r:r0+1+Math.round(hh-7),cells:[[0,hh,5],[1,mH(hh),13],[2,Math.round(3*qFull(hh)*100)/100,11]]});}
      sheets.push({name:'Hệ số',xml:sheetXml(R,{widths:[12,12,28],merges:['A1:C1','A2:C2','A3:C3']})});}
     // Sheet 4: dung tích
     {const R=titleRows('Quan hệ mực nước – dung tích hồ','Nguồn: sheet SL của bảng tra, lấy mẫu mỗi 0,1 m',2,false);
