@@ -16881,7 +16881,7 @@ function renderSeq(){
   $('#stx-printHead').textContent='Công ty CP Thủy điện A Vương – Bảng tra lưu lượng xả tràn và trình tự mở van cung – MNH ▽'+nf(Z,2)+' m (H = '+nf(H,2)+' m, V = '+nf(vol(Z),2)+' triệu m³)';
   $('#stx-seqNote').textContent=seqNote()+(old&&!exact?' Cột bảng gốc chỉ hiện khi MNH trùng mực nước có trong bảng (bước 0,1 m).':'');
   $('#stx-seqTab thead').innerHTML='<tr><th>Bước</th><th>Cửa 1 (m)</th><th>Cửa 2 (m)</th><th>Cửa 3 (m)</th><th>Q 3 cửa (m³/s)</th>'+(old&&exact?'<th>Bảng gốc (m³/s)</th><th>Chênh</th>':'')+'</tr>';
-  $('#stx-seqTab tbody').innerHTML='<tr><td>0</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,0</td>'+(old&&exact?'<td>–</td><td></td>':'')+'</tr>'+stepRows().map(r=>{
+  $('#stx-seqTab tbody').innerHTML='<tr><td>0</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td>'+(old&&exact?'<td>–</td><td></td>':'')+'</tr>'+stepRows().map(r=>{
     let cls=r.op.every(a=>a===FULL)?'full':'',extra='';
     if(old&&r.qo!==null){if(Math.abs(r.dp)>5)cls+=' d5';else if(Math.abs(r.dp)>2)cls+=' d2';extra='<td>'+nf(r.qo,2)+'</td><td class="dif">'+(r.dp>0?'+':'')+nf(r.dp,1)+' %</td>';}
     return '<tr class="'+cls+'"><td>'+r.k+'</td>'+r.op.map(a=>'<td class="op">'+opTxt(a)+'</td>').join('')+'<td><b>'+nf(r.q,2)+'</b></td>'+extra+'</tr>';}).join('');
