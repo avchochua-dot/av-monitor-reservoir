@@ -11845,121 +11845,55 @@ body.avdam-presenting{overflow:hidden}
       </div>
 
       <div id="tab-overviewvisual" class="tab-pane">
-        <section class="av6-card" id="avDamCard" aria-label="Trực quan hồ chứa A Vương">
-          <div class="av6-header">
-            <div>
-              <div class="av6-kicker">Trực quan mực nước hồ</div>
-              <h2>Mặt cắt đập A Vương</h2>
-              <p>Mặt cắt ngang 11 · Tập trung dải cao trình 330–380 m · Ưu tiên trực quan vận hành, giảm chữ để nổi bật hình ảnh hồ chứa</p>
+        <section class="avc9-card" id="avDamCard" aria-label="Trực quan hồ chứa A Vương">
+          <header class="avc9-head">
+            <div class="avc9-name">
+              <div class="avc9-mark">◈</div>
+              <div>
+                <h2>Hồ thủy điện A Vương</h2>
+                <div class="avc9-sub">Lưu vực Vu Gia · <span id="avDamSource" class="avc9-src">Đang chờ dữ liệu</span> · <span id="avDamTime">Chưa có thời điểm quan trắc</span></div>
+                <span class="avc9-pill" id="avc9GatePill">CHƯA CÓ TÍN HIỆU ĐỘ MỞ VAN</span>
+              </div>
             </div>
-            <div class="av6-head-actions">
-              <span id="avDamSource" class="av6-status">Đang chờ dữ liệu</span>
-              <span id="avDamTime" class="av6-time">Chưa có thời điểm quan trắc</span>
-              <button type="button" class="av6-fullscreen" id="avDamFullscreenBtn" title="Trình chiếu hình minh họa toàn màn hình"><span>⛶</span><span data-fs-label>Full màn hình</span></button>
+            <div class="avc9-head-right">
+              <div>
+                <div class="avc9-level"><span id="avDamLevelHero">--</span></div>
+                <div class="avc9-delta" id="avc9Delta">Chưa có xu thế</div>
+              </div>
+              <button type="button" class="avc9-fs" id="avDamFullscreenBtn" title="Trình chiếu hình minh họa toàn màn hình"><span>⛶</span> <span data-fs-label>Full màn hình</span></button>
             </div>
+          </header>
+          <div class="avc9-visual" id="avDamDiagram">
+            <div id="avc9Svg" class="avc9-svg"></div>
+            <button type="button" class="avc9-fs-exit" id="avDamDiagramExitBtn">⤢ Thoát full màn hình</button>
           </div>
-
-          <div class="av7-stage">
-            <div class="av7-body">
-              <div class="av7-diagram" id="avDamDiagram">
-                                <div class="av7-diagram-tag">MẶT CẮT NGANG THÂN ĐẬP · MINH HỌA</div>
-                <div class="av7-kpi-strip av7-kpi-strip-inside" aria-label="Số liệu ưu tiên">
-                  <div class="av7-kpi-mini primary">
-                    <div class="label"><span class="dot"></span> Mực nước hồ hiện tại</div>
-                    <strong class="value" id="avDamLevelHero">--</strong>
-                    <span class="sub">Quan trắc gần nhất</span>
-                  </div>
-                  <div class="av7-kpi-mini trend" id="avDamTrendChip">
-                    <div class="label">↗ Biến thiên mực nước 24h</div>
-                    <strong class="value" id="avDamTrendHero">--</strong>
-                    <span class="sub" id="avDamTrendHeroText">Chưa có xu thế</span>
-                  </div>
-                  <div class="av7-kpi-mini flow">
-                    <div class="label">≈ Lưu lượng về hồ</div>
-                    <strong class="value" id="avDamQin">--</strong>
-                    <span class="sub">m³/s · lưu lượng hiện tại</span>
-                  </div>
-                </div>
-                <div class="av7-visual-focus">Trực quan vận hành hồ <b>A Vương</b></div>
-                <button type="button" class="av7-fs-exit" id="avDamDiagramExitBtn">⤢ Thoát full màn hình</button>
-                <div class="av-dam-visual"><svg id="avDam_avDamDrawing" viewBox="0 42 960 462" role="img" aria-label="Mặt cắt thân đập A Vương với mực nước động">
-<defs><linearGradient id="avDam_sky" x2="0" y2="1"><stop stop-color="#2b4d67"/><stop offset="1" stop-color="#133147"/></linearGradient><linearGradient id="avDam_water" x2="0" y2="1"><stop stop-color="#5bd4ff"/><stop offset=".18" stop-color="#1d9fe6"/><stop offset="1" stop-color="#0b4f8d"/></linearGradient><linearGradient id="avDam_dam" x2="1" y2=".15"><stop stop-color="#dce7e9"/><stop offset=".47" stop-color="#9faeb4"/><stop offset="1" stop-color="#607d8d"/></linearGradient><linearGradient id="avDam_ground" x2="0" y2="1"><stop stop-color="#867b70"/><stop offset="1" stop-color="#44474a"/></linearGradient><pattern id="avDam_concrete" width="18" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H18 M0 24L18 0" stroke="#3f5864" stroke-opacity=".15" stroke-width=".7"/></pattern><pattern id="avDam_rock" width="45" height="34" patternUnits="userSpaceOnUse"><path d="M0 15l10 -8 17 7 18 -11M3 33l11 -9 17 6 12 -4" fill="none" stroke="#b6a89f" stroke-opacity=".25" stroke-width="2"/></pattern><clipPath id="avDam_lakeClip"><path d="M30 120 L500 120 L500 416 L470 432 L405 438 L338 439 L272 436 L210 428 L152 409 L98 391 L30 382 Z"/></clipPath><filter id="avDam_glow"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<rect width="960" height="565" fill="url(#avDam_sky)"/>
-<path d="M0 205 L78 171 142 182 210 137 277 157 346 128 425 168 520 130 595 159 677 125 767 168 840 131 960 161V365H0Z" fill="#2f5569" opacity=".58"/>
-<path d="M0 263L110 217 200 236 319 192 430 230 549 199 632 224 748 198 850 222 960 185V430H0Z" fill="#254d5f" opacity=".78"/>
-<path d="M0 382L70 388 118 410 168 432 214 447 272 455 338 454 402 446 470 437 748 436 806 429 870 415 960 401V565H0Z" fill="url(#avDam_ground)"/><path d="M0 382L70 388 118 410 168 432 214 447 272 455 338 454 402 446 470 437 748 436 806 429 870 415 960 401V565H0Z" fill="url(#avDam_rock)"/>
-<g clip-path="url(#avDam_lakeClip)">
-  <rect id="avDam_waterFill" x="0" y="175" width="560" height="400" fill="url(#avDam_water)"/>
-  <g id="avDam_surface">
-    <path d="M0 0H560" fill="none" stroke="#f2ffff" stroke-width="2.6" opacity=".96"/>
-    <path d="M0 6 Q28 1 56 6T112 6T168 6T224 6T280 6T336 6T392 6T448 6T504 6T560 6" fill="none" stroke="#dbffff" stroke-width="1.9" opacity=".75"><animate attributeName="d" dur="3.4s" repeatCount="indefinite" values="M0 6 Q28 1 56 6T112 6T168 6T224 6T280 6T336 6T392 6T448 6T504 6T560 6;M0 6 Q28 11 56 6T112 6T168 6T224 6T280 6T336 6T392 6T448 6T504 6T560 6;M0 6 Q28 1 56 6T112 6T168 6T224 6T280 6T336 6T392 6T448 6T504 6T560 6"/><animateTransform attributeName="transform" type="translate" values="0 0;8 0;0 0" dur="5s" repeatCount="indefinite"/></path>
-    <path d="M-12 13 Q18 18 48 13T108 13T168 13T228 13T288 13T348 13T408 13T468 13T528 13T588 13" fill="none" stroke="#2b8fd7" stroke-width="1.2" opacity=".42"><animate attributeName="d" dur="4.6s" repeatCount="indefinite" values="M-12 13 Q18 18 48 13T108 13T168 13T228 13T288 13T348 13T408 13T468 13T528 13T588 13;M-12 13 Q18 8 48 13T108 13T168 13T228 13T288 13T348 13T408 13T468 13T528 13T588 13;M-12 13 Q18 18 48 13T108 13T168 13T228 13T288 13T348 13T408 13T468 13T528 13T588 13"/><animateTransform attributeName="transform" type="translate" values="0 0;-10 0;0 0" dur="6.2s" repeatCount="indefinite"/></path>
-  </g>
-  <g id="avDam_boat" transform="translate(235 180)">
-    <g class="boat-bob">
-      <animateTransform attributeName="transform" type="translate" values="-2 0;1 -1.2;3 0;0 1;-2 0" dur="5.6s" repeatCount="indefinite"/>
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-1;1.3;0;-1.2;-1" dur="5.6s" repeatCount="indefinite"/>
-        <g transform="scale(1.72)">
-          <ellipse cx="0" cy="2.2" rx="33" ry="3.3" fill="#d7fbff" opacity=".28"/>
-          <path d="M-28 -8H27L19 1H-18Z" fill="#8d5c42" stroke="#553729" stroke-width="1.1"/>
-          <path d="M-28 -8H27" stroke="#c79a6d" stroke-width="1.55"/>
-          <path d="M-2 -29V-8" stroke="#e6f7fb" stroke-width="1.5"/>
-          <path d="M-1 -29C13 -26 21 -18 22 -9H-1Z" fill="#f7fdff" stroke="#b8d9e5" stroke-width=".7"/>
-          <path d="M-3 -27L-16 -10H-3Z" fill="#afcfdd" opacity=".82"/>
-          <text x="8.5" y="-16.2" text-anchor="middle" font-size="6.7" font-weight="900" fill="#2a6785" letter-spacing=".08em">AVC</text>
-          <path d="M-31 3.5Q-21 6.5 -10 3.5T11 3.5T32 3.5" fill="none" stroke="#adf5ff" stroke-opacity=".7" stroke-width="1.15"/>
-        </g>
-      </g>
-    </g>
-  </g>
-</g>
-<g id="avDam_damBlock" transform="translate(78 0)"><path d="M420 101L477 101L479 132L496 154L691 442L705 451L418 451Z" fill="url(#avDam_dam)" stroke="#e3f1f5" stroke-width="2"/><path d="M420 101L477 101L479 132L496 154L691 442L705 451L418 451Z" fill="url(#avDam_concrete)"/><path d="M420 101V451" stroke="#7c9aa6" stroke-width="5"/><path d="M490 162L693 445" stroke="#f4fafb" stroke-opacity=".6" stroke-width="2"/><path d="M428 184H515M428 252H562M428 322H612M428 385H659" stroke="#47616e" stroke-opacity=".32" stroke-width="2"/><path d="M416 100V83H486V100" fill="#b6cad0" stroke="#e5f1f5" stroke-width="2"/><g stroke="#dcecf3" stroke-width="3"><path d="M404 81H496M410 81V68M424 81V68M438 81V68M452 81V68M466 81V68M480 81V68M494 81V68"/></g><path d="M419 447L709 447L742 465H410Z" fill="#69828a" stroke="#dce5e9" stroke-width="2"/><text x="610" y="280" font-size="15" font-weight="700" fill="#35505f" fill-opacity=".35" transform="rotate(53 610 280)">THÂN ĐẬP BÊ TÔNG</text></g>
-<g id="avDam_datum"><line x1="34" x2="492" y1="0" y2="0" stroke="#f5c15e" stroke-width="1.6" stroke-dasharray="7 6" opacity=".78"/><text x="38" y="-10" class="threshold" text-anchor="start" fill="#ffd27d">Ngưỡng tràn 363 m</text></g><g id="avDam_normalDatum"><line x1="34" x2="492" y1="0" y2="0" stroke="#65b8ff" stroke-width="1.6" stroke-dasharray="7 6" opacity=".82"/><text x="38" y="-10" class="threshold" text-anchor="start" fill="#a4ddff">MNDBT 380 m</text></g><g id="avDam_floodDatum"><line x1="34" x2="492" y1="0" y2="0" stroke="#58f0c9" stroke-width="1.6" stroke-dasharray="7 6" opacity=".84"/><text x="38" y="-10" class="threshold" text-anchor="start" fill="#8ff8dd">Mực nước đón lũ 370 m</text></g><g id="avDam_deadDatum"><line x1="34" x2="492" y1="0" y2="0" stroke="#fb8588" stroke-width="1.6" stroke-dasharray="7 6" opacity=".78"/><text x="38" y="-10" class="threshold" text-anchor="start" fill="#ff9ea0">MNC 340 m</text></g>
-<g><line x1="470" x2="470" y1="79" y2="482" stroke="#c2dceb" stroke-width="2" opacity=".95"/><text x="540" y="46" text-anchor="middle" font-size="12" fill="#d5eafb" font-weight="700">CAO TRÌNH (m)</text><g id="avDam_ticks"></g></g>
-<g id="avDam_current"><line x1="28" x2="466" y1="0" y2="0" stroke="#36ffd4" stroke-width="2.4" stroke-dasharray="10 5" opacity=".96"/><circle cx="470" cy="0" r="7" fill="#36ffd4" stroke="#063f4c" stroke-width="3"/><rect x="486" y="-16" width="106" height="31" rx="8" fill="#075b5c" stroke="#40e7bd"/><text id="avDam_floating" x="539" y="5" text-anchor="middle" font-size="16" font-weight="850" fill="#eafffc">372.50 m</text></g>
-<text x="44" y="98" fill="#d2e8f5" font-size="12" font-weight="700" opacity=".96">THƯỢNG LƯU · HỒ CHỨA</text><text x="599" y="98" fill="#d2e8f5" font-size="12" font-weight="700" opacity=".96">HẠ LƯU</text></svg></div>
-                <aside class="av7-data" aria-label="Thông tin dung tích và điều tiết">
-                <div class="av7-section-label">DUNG TÍCH HỒ CHỨA</div>
-                <div class="av7-available">
-                  <span>Dung tích trống đến MNDBT</span>
-                  <div><strong id="avDamEmpty">--</strong><small>triệu m³</small></div>
-                  <div class="av7-bar"><div id="avDamFillPct" class="av7-bar-fill"></div></div>
-                  <p id="avDamCapacityCaption">Dung tích toàn bộ đã sử dụng: --</p>
-                </div>
-                <div class="av7-data-grid">
-                  <div class="av7-data-cell blue"><span>Dung tích hiện tại</span><b id="avDamVolumeHero">--</b><small>triệu m³</small></div>
-                  <div class="av7-data-cell cyan"><span>Dung tích hữu ích còn lại</span><b id="avDamUsefulLeft">--</b><small>triệu m³</small></div>
-                  <div class="av7-data-cell green"><span>Tỷ lệ toàn bộ</span><b id="avDamPercentTotal">--</b><small>so với dung tích toàn bộ</small></div>
-                  <div class="av7-data-cell violet"><span>Tỷ lệ hữu ích</span><b id="avDamPercentUseful">--</b><small>so với dung tích hữu ích</small></div>
-                </div>
-                <div class="av7-section-label av7-second-head">THEO DÕI ĐIỀU TIẾT</div>
-                <div class="av7-control-row"><span>Khoảng cách đến ngưỡng tràn</span><b id="avDamToSpill">--</b></div>
-                <div class="av7-control-row"><span>Lưu lượng qua máy</span><b id="avDamTurbine">-- <small>m³/s</small></b></div>
-                <div class="av7-control-row"><span>Lưu lượng xả</span><b id="avDamSpill">-- <small>m³/s</small></b></div>
-                <div class="av7-control-row"><span>Xu thế 24h</span><b id="avDamTrend">--</b></div>
-              </aside>
-                <div class="av7-diagram-foot">
-                  <span><i></i>Nước biến đổi theo cao trình quan trắc</span>
-                  <span>Vùng ưu tiên 330–380 m</span>
-                </div>
-              </div>
+          <div class="avc9-foot">
+            <div class="avc9-metrics">
+              <div class="avc9-mini blue"><div class="lb">Q về hồ</div><div class="vl"><b id="avDamQin">--</b><small>m³/s</small></div></div>
+              <div class="avc9-mini amber"><div class="lb">Q xả tràn</div><div class="vl"><b id="avDamSpill">--</b><small>m³/s</small></div></div>
+              <div class="avc9-mini teal"><div class="lb">Hữu ích hiện tại</div><div class="vl"><b id="avDamUsefulLeft">--</b><small>triệu m³</small></div></div>
+              <div class="avc9-mini violet"><div class="lb">Trống → MNDBT</div><div class="vl"><b id="avDamEmpty">--</b><small>triệu m³</small></div></div>
             </div>
-
-            <div class="av7-bottom">
-              <div class="av7-level-legend">
-                <span><i></i>MNDBT <b>380 m</b></span>
-                <span><i class="teal"></i>MN đón lũ <b id="avDamFloodLegend">367–368 m</b></span>
-                <span><i class="amber"></i>Ngưỡng tràn <b>363 m</b></span>
-                <span><i class="red"></i>MNC <b>340 m</b></span>
+            <div class="avc9-metrics sub">
+              <div class="avc9-mini"><div class="lb">Dung tích hiện tại</div><div class="vl"><b id="avDamVolumeHero">--</b><small>triệu m³</small></div></div>
+              <div class="avc9-mini"><div class="lb">Tỷ lệ toàn bộ / hữu ích</div><div class="vl"><b id="avDamPercentTotal">--</b><small>/</small><b id="avDamPercentUseful">--</b></div><div class="avc9-bar"><div id="avDamFillPct"></div></div></div>
+              <div class="avc9-mini"><div class="lb">Q qua máy</div><div class="vl"><b id="avDamTurbine">--</b><small>m³/s</small></div></div>
+              <div class="avc9-mini"><div class="lb">Biến thiên 24h · <span id="avDamTrend">--</span></div><div class="vl"><b id="avDamTrendHero">--</b><small>m</small></div></div>
+            </div>
+            <div class="avc9-bottom">
+              <div class="avc9-levels">
+                <span style="--key:#ff8d9d">MNC 340,00</span>
+                <span style="--key:#ffcb70">Ngưỡng tràn 363,00</span>
+                <span style="--key:#55e9c5">Đón lũ <b id="avDamFloodLegend">--</b></span>
+                <span style="--key:#76c2ff">MNDBT 380,00</span>
+                <span style="--key:#ff6b6b">MNLKT 382,20</span>
               </div>
-              <div class="av7-bottom-extras">
+              <div class="avc9-chips">
                 <span id="avDamAboveDeadChip">Cao hơn MNC: --</span>
                 <span id="avDamToNormalChip">So với MNDBT: --</span>
-                <span id="avDamReading">Mực nước: --</span>
               </div>
             </div>
-            <p class="av7-disclaimer">Sơ đồ mặt cắt được giản lược để trực quan hóa, có bổ sung thuyền minh họa động nhẹ trên mặt hồ; không thay thế bản vẽ kỹ thuật.</p>
+            <p class="avc9-note">Sơ đồ chuẩn hóa để trực quan, không theo tỷ lệ chiều cao; van cung và dòng xả chỉ minh họa khi có Q xả tràn. Không thay thế bản vẽ kỹ thuật.</p>
           </div>
         </section>
       </div>
@@ -22948,6 +22882,7 @@ const VRAIN_RAIN_SUMMARY_URL = "/api/rain"; // Vercel proxy -> Vrain Open API
   let avDamAnimation = null;
   let avDamShown = null;
   function avDamUpdate(level, obsTime){
+    try{ if(window.avc9SetLevel) window.avc9SetLevel(level, obsTime); }catch(e){}
     const h = Number(level);
     const root = document.getElementById('avDamCard');
     if(!root || !Number.isFinite(h) || h < 280 || h > 400) return;
@@ -23041,6 +22976,7 @@ const VRAIN_RAIN_SUMMARY_URL = "/api/rain"; // Vercel proxy -> Vrain Open API
     const chipNormal = document.getElementById('avDamToNormalChip');
     if(chipDead) chipDead.textContent = 'Cao hơn MNC: ' + (aboveDead || '--');
     if(chipNormal) chipNormal.textContent = 'So với MNDBT: ' + (toNormal || '--');
+    try{ if(window.avc9Sync) window.avc9Sync(); }catch(e){}
   }
   function avDamInstallKpiSync(){
     const sources=['txtVolRemain','txtVol','txtPctTotal','txtPctUseful','txtVolUsefulLeft','txtDeltaWl24h','txtQin','txtQtb','txtQsp','diff_Chet','diff_MNDBT'];
@@ -38199,6 +38135,159 @@ function renderShadowPairChart(rows,isFair){
     if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", setFcDefault);
     else setFcDefault();
   })();
+</script>
+<style id="avc9-style">
+#tab-overviewvisual .avc9-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid #2e5570;background:linear-gradient(145deg,#123951 0%,#0b2b43 65%,#082238 100%);color:#effaff;box-shadow:0 12px 40px rgba(0,9,23,.24);font-family:Inter,ui-sans-serif,system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+#tab-overviewvisual .avc9-card:before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2b82fa,#28d5e1 57%,#53e0a5);opacity:.9}
+.avc9-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px 20px 8px}
+.avc9-name{display:flex;gap:14px;align-items:center;min-width:0}
+.avc9-mark{width:46px;height:46px;border-radius:14px;background:#1f4b6a;display:grid;place-items:center;font-size:24px;color:#8deaff;flex:none}
+.avc9-head h2{font-size:24px;margin:0 0 3px;letter-spacing:-.02em;color:#f4fbff}
+.avc9-sub{font-size:13px;color:#9ab6c8}
+.avc9-src.good{color:#66eac4;font-weight:800}.avc9-src.stale{color:#ffd18c;font-weight:800}
+.avc9-pill{display:inline-flex;margin-top:7px;border-radius:50px;background:#133d55;padding:5px 11px;color:#bcdfec;font-size:12px;border:1px solid #3b6175;font-weight:800;letter-spacing:.02em}
+.avc9-pill.flow{background:#4a3a14;border-color:#c99b3d;color:#ffd98f}
+.avc9-head-right{display:flex;align-items:flex-start;gap:14px;text-align:right}
+.avc9-level{font-size:34px;font-weight:900;letter-spacing:-.035em;white-space:nowrap;color:#fff}
+.avc9-delta{font-size:13px;color:#66eac4;font-weight:800}.avc9-delta.down{color:#ffd18c}
+.avc9-fs{border:1px solid #3a6582;border-radius:10px;padding:8px 12px;background:#17415d;color:#c9e8fc;font-size:12px;font-weight:850;white-space:nowrap;cursor:pointer}
+.avc9-fs:hover{background:#1d4f70}
+.avc9-visual{position:relative;margin:6px 16px 12px;background:#143c55;border:1px solid #2a5269;border-radius:14px;overflow:hidden}
+.avc9-svg svg{display:block;width:100%;height:auto}
+.avc9-fs-exit{display:none;position:absolute;right:16px;top:14px;z-index:3;border:1px solid #3a6582;border-radius:10px;padding:8px 12px;background:#17415de6;color:#e3f5ff;font-weight:800;cursor:pointer}
+.avc9-visual:fullscreen{margin:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:#0b2b43}
+.avc9-visual:fullscreen .avc9-svg{width:100%}
+.avc9-visual:fullscreen .avc9-svg svg{max-height:100vh}
+.avc9-visual:fullscreen .avc9-fs-exit{display:block}
+.avc9-foot{padding:0 16px 16px}
+.avc9-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.avc9-mini{background:#09283f;border:1px solid #25465d;border-radius:12px;padding:11px 13px;min-width:0}
+.avc9-mini .lb{font-size:13px;color:#98bacd;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700}
+.avc9-mini .vl{white-space:nowrap}
+.avc9-mini .vl b{font-size:clamp(20px,1.7vw,28px);color:#f8fcff;letter-spacing:-.02em;font-weight:900}
+.avc9-mini .vl small{color:#89aebf;font-size:12px;margin:0 4px}
+.avc9-mini.blue{border-color:#2f6c93;background:linear-gradient(150deg,#0f3552,#09283f)}.avc9-mini.blue .vl b{color:#8fd8ff}
+.avc9-mini.amber{border-color:#7a5a24;background:linear-gradient(150deg,#3b2c12,#21200f)}.avc9-mini.amber .vl b{color:#ffcb70}
+.avc9-mini.teal{border-color:#2b6f66;background:linear-gradient(150deg,#0e3a3c,#09283f)}.avc9-mini.teal .vl b{color:#7ff0d6}
+.avc9-mini.violet{border-color:#5a5aa8;background:linear-gradient(150deg,#26285a,#16213f)}.avc9-mini.violet .vl b{color:#c4c3ff}
+.avc9-metrics.sub .avc9-mini{padding:8px 12px}.avc9-metrics.sub .vl b{font-size:clamp(16px,1.25vw,20px)}
+.avc9-bar{height:5px;border-radius:9px;background:#1b3c52;margin-top:6px;overflow:hidden}.avc9-bar div{height:100%;width:0;background:linear-gradient(90deg,#29b6f6,#53e0a5);border-radius:9px;transition:width .6s}
+.avc9-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.avc9-levels{display:flex;gap:14px;flex-wrap:wrap}
+.avc9-levels span{font-size:13px;color:#a9c7d7;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.avc9-levels span:before{content:'';width:8px;height:8px;background:var(--key);border-radius:50%}
+.avc9-levels b{color:#d8f3ff}
+.avc9-chips{display:flex;gap:8px;flex-wrap:wrap}
+.avc9-chips span{font-size:12px;color:#c9e8fc;background:#17415d;border:1px solid #3a6582;border-radius:8px;padding:5px 10px;font-weight:750}
+.avc9-note{margin:10px 2px 0;font-size:12px;color:#86a9bd}
+#avc9Svg .water-waves{animation:avc9waves 4s linear infinite}
+@keyframes avc9waves{to{stroke-dashoffset:-64}}
+#avc9Svg .flow-stripe{animation:avc9flow 1.8s linear infinite}
+@keyframes avc9flow{to{stroke-dashoffset:-90}}
+#avc9Svg .boat-bob{animation:avc9float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes avc9float{50%{transform:translateY(2px)}}
+@media (max-width:900px){.avc9-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.avc9-head{flex-wrap:wrap}.avc9-level{font-size:28px}}
+</style>
+<script id="avc9-script">
+(function(){
+  'use strict';
+  const R={mnc:340,crest:363,mndbt:380};
+  const st={level:null};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const nf=(v,d=2)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const txt=id=>{const e=document.getElementById(id);return e?e.textContent.trim():'';};
+  const num=s=>{const m=String(s||'').replace(/\s/g,'').match(/[-+]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[-+]?\d+(?:[.,]\d+)?/);if(!m)return null;let t=m[0];if(/,\d+$/.test(t)||/\.\d{3}(\.|,|$)/.test(t))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(',','.');const v=Number(t);return isFinite(v)?v:null;};
+  const flood=()=> (typeof RES_CONST!=='undefined'&&isFinite(RES_CONST.WL_FLOOD_MIN))?Number(RES_CONST.WL_FLOOD_MIN):367;
+  function normY(z){const low=326,crest=228,normal=104;if(z==null||!isFinite(z))return null;
+    if(z<=R.crest){return clamp(low-(z-R.mnc)/(R.crest-R.mnc)*(low-crest),72,360);}
+    return clamp(crest-(z-R.crest)/(R.mndbt-R.crest)*(crest-normal),72,360);}
+  function rot(p,c,deg){const a=deg*Math.PI/180,dx=p.x-c.x,dy=p.y-c.y;return{x:c.x+dx*Math.cos(a)-dy*Math.sin(a),y:c.y+dx*Math.sin(a)+dy*Math.cos(a)};}
+  function svg(){
+    const cur=st.level, fw=flood(), uid='avc9';
+    const yN=104,yC=228,yD=326,yF=normY(fw),yW=cur==null?null:normY(cur);
+    const spill=num(txt('txtQsp'));
+    const hasFlow=spill!=null&&spill>0&&cur!=null&&cur>R.crest;
+    const open=hasFlow?6:0;
+    const pivot={x:632,y:170};
+    const gT=rot({x:586,y:132},pivot,open),gM=rot({x:563,y:181},pivot,open),gB=rot({x:576,y:228},pivot,open),gA=rot({x:582,y:154},pivot,open);
+    const cyl={x:748,y:116},dx=gA.x-cyl.x,dy=gA.y-cyl.y,len=Math.hypot(dx,dy),orient=Math.atan2(dy,dx)*180/Math.PI,body=Math.max(38,len*.48),stem=Math.max(10,len-body-12);
+    const ww=hasFlow?clamp(5+Math.sqrt(spill)*.74,8,22):0;
+    const toC=cur==null?'—':(cur>=R.crest?'+':'−')+nf(Math.abs(cur-R.crest))+' m';
+    const toN=cur==null?'—':(cur>=R.mndbt?'+':'−')+nf(Math.abs(cur-R.mndbt))+' m';
+    const line=(val,y,color,label)=>{const t=label+' '+nf(val)+' m';const lx=label==='Đón lũ'&&Math.abs(y-yN)<27?259:29;const tw=t.length*9.6+16;
+      return `<path d="M26 ${y.toFixed(1)}H560" fill="none" stroke="${color}" stroke-width="1.1" stroke-dasharray="5 8" opacity=".82"/><rect x="${lx-6}" y="${(y-29).toFixed(1)}" width="${tw.toFixed(0)}" height="24" rx="6" fill="#0d324a" fill-opacity=".70"/><text x="${lx}" y="${(y-11).toFixed(1)}" font-size="17" fill="${color}" font-weight="850" paint-order="stroke" stroke="#12394c" stroke-width="2" stroke-linejoin="round">${t}</text>`;};
+    const water=yW==null?'<text x="280" y="205" font-size="20" text-anchor="middle" font-weight="800" fill="#cae4f1">Chưa có số liệu MNH</text>':`<g clip-path="url(#wc${uid})"><path d="M23 ${yW.toFixed(1)}H566V400H23Z" fill="url(#wat${uid})"/><path d="M23 ${yW.toFixed(1)}H560" fill="none" stroke="#57ffe0" stroke-width="4"/><path d="M23 ${(yW+6).toFixed(1)}H561" stroke="#d2faff" opacity=".73" stroke-width="2.2" stroke-dasharray="23 16" class="water-waves"/><path d="M23 ${(yW+12).toFixed(1)}H561" stroke="#e5ffff" opacity=".20" stroke-width="1.8" stroke-dasharray="35 21" class="water-waves"/></g>`;
+    const bY=yW==null?190:clamp(yW-25,60,320);
+    const boat=yW==null?'':`<g transform="translate(288 ${yW.toFixed(1)})"><g class="boat-bob"><path d="M-33 -12H29L18 0H-22Z" fill="#9e6746" stroke="#efb88a" stroke-width="2"/><path d="M-4 -45V-12" stroke="#e1f7fc" stroke-width="2"/><path d="M-3 -44C22 -37 27 -18 27 -12H-3Z" fill="#f3fcff" stroke="#b6ddeb" stroke-width="1.1"/><path d="M-6 -41L-25 -14H-6Z" fill="#a6c9db"/><text x="11" y="-23" text-anchor="middle" font-size="10" fill="#21648e" font-weight="950">AVC</text><ellipse cx="0" cy="3" rx="40" ry="3.5" fill="#c5fcff" opacity=".22"/></g></g>`;
+    const flowP='M578 228 C610 228 634 238 655 257 C691 290 731 350 804 370';
+    return `<svg viewBox="0 0 900 415" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mặt cắt minh họa hồ A Vương, MNH ${nf(cur)} m">
+    <defs>
+      <linearGradient id="sk${uid}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#264d69"/><stop offset="1" stop-color="#17394e"/></linearGradient>
+      <linearGradient id="wat${uid}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3bd4ff"/><stop offset=".5" stop-color="#1598df"/><stop offset="1" stop-color="#0863a5"/></linearGradient>
+      <linearGradient id="dam${uid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dae5e9"/><stop offset="1" stop-color="#7998a9"/></linearGradient>
+      <linearGradient id="yel${uid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe88d"/><stop offset=".55" stop-color="#ffcc31"/><stop offset="1" stop-color="#d99a13"/></linearGradient>
+      <pattern id="stone${uid}" patternUnits="userSpaceOnUse" width="37" height="24"><rect width="37" height="24" fill="#686b69"/><path d="M-6 21 9 13 21 19 37 10" stroke="#9fa09c" stroke-width="1.8" fill="none" opacity=".48"/></pattern>
+      <pattern id="hatch${uid}" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(32)"><path d="M0 0V16" stroke="#6e8792" stroke-width="1.5" opacity=".23"/></pattern>
+      <clipPath id="wc${uid}"><path d="M23 0H560V339L478 349L357 367L258 364L153 350L23 328Z"/></clipPath>
+    </defs>
+    <rect width="900" height="415" fill="url(#sk${uid})"/>
+    <path d="M0 170 80 125 148 157 231 100 305 144 402 114 478 163 578 122 658 161 758 120 900 163V415H0Z" fill="#335f77" opacity=".55"/>
+    <path d="M0 250 124 205 210 247 341 214 464 242 568 208 730 248 900 215V415H0Z" fill="#2d536b" opacity=".28"/>
+    <path d="M0 329 112 338 175 353 268 374 378 383 480 372 560 354 625 356 753 351 900 329V415H0Z" fill="url(#stone${uid})"/>
+    ${water}
+    <g>${line(R.mndbt,yN,'#7cc9ff','MNDBT')}${line(fw,yF,'#5cf6d5','Đón lũ')}${line(R.crest,yC,'#ffcb75','Ngưỡng tràn')}${line(R.mnc,yD,'#ff8b9a','MNC')}</g>
+    <text x="27" y="37" fill="#c3e4f3" font-size="15" letter-spacing=".06em" font-weight="800">THƯỢNG LƯU · HỒ CHỨA</text>
+    <text x="785" y="160" fill="#c3e4f3" font-size="15" letter-spacing=".06em" font-weight="800">HẠ LƯU</text>
+    <g>
+      <path d="M575 78H642L650 144 Q684 190 717 257 Q756 332 800 367H572Z" fill="url(#dam${uid})" stroke="#e3f2fb" stroke-width="3"/>
+      <path d="M575 78H642L650 144 Q684 190 717 257 Q756 332 800 367H572Z" fill="url(#hatch${uid})"/>
+      <path d="M559 367H806L834 386H553Z" fill="#718d9d" stroke="#e8f9ff" stroke-width="3"/>
+      <path d="M575 69H658V83H575Z" fill="#c8dce4" stroke="#f1fdff" stroke-width="2"/>
+      <path d="M579 61V69M598 61V69M617 61V69M636 61V69M655 61V69M576 61H660" stroke="#effaff" stroke-width="2" fill="none"/>
+      <path d="M579 270H708M579 318H754" stroke="#5b7889" stroke-width="2" opacity=".25"/>
+      <path d="M576 228 C606 228 631 239 652 258 C690 292 730 350 798 366" fill="none" stroke="#e6f5fa" stroke-width="2.7"/>
+      <path d="M575 228H594" stroke="#ffc477" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(565 0)"><path d="M0 82V369" stroke="#d1e9f4" stroke-opacity=".75" stroke-width="1.6"/><path d="M-7 104H7M-7 228H7M-7 326H7" stroke="#e5f6fa" stroke-width="1.4"/><text x="-11" y="53" text-anchor="middle" fill="#cee9f4" font-size="13" font-weight="750">CAO TRÌNH (m)</text></g>
+    ${hasFlow?`<g><path d="${flowP}" stroke="#0a6ea6" fill="none" stroke-width="${(ww+3).toFixed(1)}" opacity=".45" stroke-linecap="round"/><path d="${flowP}" stroke="#29c7f5" fill="none" stroke-width="${ww.toFixed(1)}" stroke-linecap="round"/><path class="flow-stripe" d="${flowP}" stroke="#d5fdff" fill="none" stroke-width="${Math.max(2,ww*.18).toFixed(1)}" stroke-dasharray="8 16" stroke-linecap="round"/></g>`:''}
+    <g>
+      <path d="M${pivot.x} ${pivot.y}L${gT.x.toFixed(1)} ${gT.y.toFixed(1)}M${pivot.x} ${pivot.y}L${gM.x.toFixed(1)} ${gM.y.toFixed(1)}M${pivot.x} ${pivot.y}L${gB.x.toFixed(1)} ${gB.y.toFixed(1)}" stroke="#91a9b9" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M${gT.x.toFixed(1)} ${gT.y.toFixed(1)} Q${gM.x.toFixed(1)} ${gM.y.toFixed(1)} ${gB.x.toFixed(1)} ${gB.y.toFixed(1)}" stroke="#304f62" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M${gT.x.toFixed(1)} ${gT.y.toFixed(1)} Q${gM.x.toFixed(1)} ${gM.y.toFixed(1)} ${gB.x.toFixed(1)} ${gB.y.toFixed(1)}" stroke="#e3f2f7" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="${pivot.x}" cy="${pivot.y}" r="9" fill="#5e7b8c" stroke="#e7f6fb" stroke-width="2"/>
+      <circle cx="${gA.x.toFixed(1)}" cy="${gA.y.toFixed(1)}" r="6.2" fill="#dceef6" stroke="#7da1b0" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(${cyl.x} ${cyl.y}) rotate(${orient.toFixed(2)})">
+      <circle r="7" fill="#c7dfe9" stroke="#7c9bac" stroke-width="2"/>
+      <rect x="11" y="-10" width="${body.toFixed(2)}" height="20" rx="7" fill="url(#yel${uid})" stroke="#ffe88c" stroke-width="1.5"/>
+      <rect x="${(body+9).toFixed(2)}" y="-5" width="${stem.toFixed(2)}" height="10" rx="3" fill="#d6ebf3"/>
+      <circle cx="${len.toFixed(2)}" r="5.5" fill="#e4f8ff" stroke="#8cadba" stroke-width="1.4"/>
+    </g>
+    ${boat}
+    ${yW!=null?`<g><circle cx="560" cy="${yW.toFixed(1)}" r="7" fill="#56f4d5" stroke="#0b4754" stroke-width="3"/><path d="M545 ${yW.toFixed(1)}H390" fill="none" stroke="#74fbe4" stroke-width="1.8" stroke-dasharray="5 6" opacity=".8"/><rect x="380" y="${bY.toFixed(1)}" width="170" height="40" rx="11" fill="#075d67" stroke="#43f7d4" stroke-width="2"/><text x="465" y="${(bY+26).toFixed(1)}" fill="#f5feff" font-weight="950" font-size="21" text-anchor="middle">${nf(cur)} m</text></g>`:''}
+    <g><rect x="680" y="10" width="207" height="54" rx="11" fill="#0a3049" fill-opacity=".91" stroke="#3b7191" stroke-width="1.25"/><text x="693" y="27" font-size="12" fill="#a8d6ee" font-weight="800">SO NGƯỠNG TRÀN</text><text x="693" y="51" font-size="19" fill="#fdd48c" font-weight="950">${toC}</text><text x="789" y="51" font-size="11" fill="#bdd8e8" font-weight="700">MNDBT: ${toN}</text></g>
+    <text x="29" y="398" fill="#b7d5e5" font-size="12" font-weight="700">SƠ ĐỒ CHUẨN HÓA · KHÔNG THEO TỶ LỆ CHIỀU CAO</text>
+    <text x="737" y="398" fill="#b7d5e5" font-size="12" font-weight="700">XẢ HẠ LƯU →</text>
+   </svg>`;
+  }
+  function render(){
+    const box=document.getElementById('avc9Svg'); if(box) box.innerHTML=svg();
+    const spill=num(txt('txtQsp')), cur=st.level;
+    const pill=document.getElementById('avc9GatePill');
+    if(pill){const f=spill!=null&&spill>0;pill.textContent=f?'ĐANG CÓ Q XẢ TRÀN · VAN MINH HỌA':'CHƯA CÓ TÍN HIỆU ĐỘ MỞ VAN';pill.classList.toggle('flow',f);}
+    const d=num(txt('txtDeltaWl24h')), dl=document.getElementById('avc9Delta');
+    if(dl){dl.textContent=d==null?'Chưa có xu thế':(d>0?'↗ +':d<0?'↘ ':'→ ')+nf(d)+' m / 24h';dl.classList.toggle('down',d!=null&&d<0);}
+    const fl=document.getElementById('avDamFloodLegend'); if(fl) fl.textContent=nf(flood());
+    const lh=document.getElementById('avDamLevelHero'); if(lh&&cur!=null) lh.innerHTML=nf(cur)+'<small style="font-size:16px;color:#b0d9e9"> m</small>';
+  }
+  window.avc9SetLevel=function(level,obsTime){const h=Number(level);if(isFinite(h)&&h>280&&h<400){st.level=h;}
+    const tn=document.getElementById('avDamTime'),bd=document.getElementById('avDamSource');
+    if(obsTime){const lit=typeof parseLiteral==='function'?parseLiteral(obsTime):null;if(tn)tn.textContent=lit?('Quan trắc '+lit.time+' '+lit.day+'/'+lit.month):String(obsTime);if(bd){bd.textContent='Dữ liệu quan trắc';bd.className='avc9-src good';}}
+    else{if(tn)tn.textContent='Chưa xác định thời điểm';if(bd){bd.textContent='Chưa rõ độ mới dữ liệu';bd.className='avc9-src stale';}}
+    render();};
+  window.avc9Sync=function(){render();};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
+})();
 </script>
 </body>
 </html>
