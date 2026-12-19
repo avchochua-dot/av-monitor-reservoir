@@ -383,6 +383,124 @@ async function fetchAvcRain() {
 }
 
 /* =========================
+   VRAIN CÔNG KHAI (data.vrain.vn) – tổng mưa trong ngày của mọi trạm một tỉnh/thành
+   Dùng cho tab "Bản đồ mưa" của pctt.avuonghydro.com. Không cần khóa API.
+   /api/rain?source=vrain-public&city=32   (32 = Đà Nẵng)
+========================= */
+
+const VRAIN_PUBLIC_BASE = "https://data.vrain.vn/public";
+let vrainPublicCache = { at: 0, city: null, stations: null, lastModified: null };
+
+async function fetchVrainPublic(cityParam) {
+  const city = String(cityParam || "32").replace(/\D/g, "") || "32";
+  if (vrainPublicCache.stations && vrainPublicCache.city === city && Date.now() - vrainPublicCache.at < 120000) {
+    return vrainPublicCache;
+  }
+  const r = await fetch(`${VRAIN_PUBLIC_BASE}/current/${city}.json`, {
+    headers: { Accept: "application/json", "User-Agent": "AVC-Hydro-Monitor/1.0 (+https://pctt.avuonghydro.com)" },
+  });
+  if (!r.ok) throw new Error(`VRAIN public ${r.status}`);
+  const raw = await r.json();
+  const stations = (Array.isArray(raw) ? raw : [])
+    .map((x) => {
+      const st = x.station || {};
+      return {
+        uuid: st.uuid || "",
+        name: st.name || "",
+        address: st.address || "",
+        area: (st.area && st.area.name) || "",
+        areaType: (st.area && st.area.type) || "",
+        lat: Number(st.lat),
+        lng: Number(st.lng),
+        mm: keepSmallNumber(x.sumDepth),
+        level: x.level || levelRain(x.sumDepth),
+        color: x.color || null,
+      };
+    })
+    .filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
+  const lm = r.headers.get("last-modified");
+  vrainPublicCache = { at: Date.now(), city, stations, lastModified: lm ? new Date(lm).toISOString() : null };
+  return vrainPublicCache;
+}
+
+/* =========================
+   DỰ BÁO MƯA ECMWF (Open-Meteo) tại đúng vị trí các trạm VRAIN
+   /api/rain?source=ecmwf-map&city=32
+   Trả tổng mưa 24/48/72 giờ tới và mưa từng giờ (72 giờ) cho mỗi điểm.
+========================= */
+
+const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
+let ecmwfMapCache = { at: 0, city: null, data: null };
+
+async function fetchEcmwfMap(cityParam) {
+  const city = String(cityParam || "32").replace(/\D/g, "") || "32";
+  if (ecmwfMapCache.data && ecmwfMapCache.city === city && Date.now() - ecmwfMapCache.at < 30 * 60000) {
+    return ecmwfMapCache.data;
+  }
+  const vp = await fetchVrainPublic(city);
+  const pts = vp.stations;
+  if (!pts.length) throw new Error("Không có danh sách trạm để lấy dự báo");
+  const lat = pts.map((p) => p.lat.toFixed(4)).join(",");
+  const lon = pts.map((p) => p.lng.toFixed(4)).join(",");
+  let model = "ecmwf_ifs";
+  let label = "ECMWF IFS HRES 9 km";
+  const build = (m) =>
+    `${OPEN_METEO_URL}?latitude=${lat}&longitude=${lon}&hourly=precipitation&models=${m}&forecast_days=4&timezone=Asia%2FHo_Chi_Minh`;
+  let r = await fetch(build(model));
+  if (!r.ok) {
+    model = "ecmwf_ifs025";
+    label = "ECMWF IFS 0,25° (~25 km)";
+    r = await fetch(build(model));
+  }
+  if (!r.ok) throw new Error(`Open-Meteo ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const arr = await r.json();
+  const list = Array.isArray(arr) ? arr : [arr];
+  const now = Date.now();
+  let startIso = null;
+  const points = pts.map((p, i) => {
+    const h = (list[i] && list[i].hourly) || {};
+    const times = h.time || [];
+    const vals = h.precipitation || [];
+    let start = times.findIndex((t) => Date.parse(`${t}:00+07:00`) > now);
+    if (start < 0) start = times.length;
+    if (!startIso && times[start]) startIso = `${times[start]}:00+07:00`;
+    const next = vals.slice(start, start + 72).map((v) => (v == null ? null : Math.round(Number(v) * 10) / 10));
+    const sum = (n) => Math.round(next.slice(0, n).reduce((a, b) => a + (Number(b) || 0), 0) * 10) / 10;
+    let pk = -1;
+    let pv = 0;
+    next.forEach((v, k) => {
+      if ((Number(v) || 0) > pv) { pv = Number(v); pk = k; }
+    });
+    return {
+      uuid: p.uuid,
+      name: p.name,
+      area: p.area,
+      lat: p.lat,
+      lng: p.lng,
+      h24: sum(24),
+      h48: sum(48),
+      h72: sum(72),
+      peak: pk >= 0 ? { time: `${times[start + pk]}:00+07:00`, mm: pv } : null,
+      hourly: next,
+    };
+  });
+  const data = {
+    ok: true,
+    source: "ecmwf-map",
+    model: label,
+    modelCode: model,
+    provider: "Open-Meteo (CC BY 4.0)",
+    city,
+    startTime: startIso,
+    fetchedAt: new Date().toISOString(),
+    count: points.length,
+    points,
+  };
+  ecmwfMapCache = { at: Date.now(), city, data };
+  return data;
+}
+
+/* =========================
    API ENTRY
 ========================= */
 
@@ -416,6 +534,29 @@ export default async function handler(req, res) {
     if (source === "avc") {
       const output = await fetchAvcRain();
       return jsonOk(res, output, "s-maxage=300, stale-while-revalidate=600");
+    }
+
+    if (source === "vrain-public" || source === "public") {
+      const vp = await fetchVrainPublic(req.query.city);
+      return jsonOk(
+        res,
+        {
+          ok: true,
+          source: "vrain-public",
+          city: vp.city,
+          attribution: "VRAIN – Hệ thống đo mưa chuyên dùng (vrain.vn)",
+          lastModified: vp.lastModified,
+          fetchedAt: new Date(vp.at).toISOString(),
+          count: vp.stations.length,
+          stations: vp.stations,
+        },
+        "s-maxage=300, stale-while-revalidate=600"
+      );
+    }
+
+    if (source === "ecmwf-map" || source === "ecmwf") {
+      const output = await fetchEcmwfMap(req.query.city);
+      return jsonOk(res, output, "s-maxage=1800, stale-while-revalidate=3600");
     }
 
     if (source === "all") {
@@ -462,7 +603,7 @@ export default async function handler(req, res) {
       ok: false,
       error: "source không hợp lệ",
       source,
-      supported_sources: ["vrain-1h", "vrain-30m", "windy", "avc", "all"],
+      supported_sources: ["vrain-1h", "vrain-30m", "windy", "avc", "vrain-public", "ecmwf-map", "all"],
       legacy_urls: [
         "/api/rain",
         "/api/rain-30m",
