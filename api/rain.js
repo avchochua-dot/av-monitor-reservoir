@@ -432,69 +432,192 @@ async function fetchVrainPublic(cityParam) {
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 let ecmwfMapCache = { at: 0, city: null, data: null };
 
-async function fetchEcmwfMap(cityParam) {
-  const city = String(cityParam || "32").replace(/\D/g, "") || "32";
-  if (ecmwfMapCache.data && ecmwfMapCache.city === city && Date.now() - ecmwfMapCache.at < 30 * 60000) {
-    return ecmwfMapCache.data;
-  }
-  const vp = await fetchVrainPublic(city);
-  const pts = vp.stations;
-  if (!pts.length) throw new Error("Không có danh sách trạm để lấy dự báo");
+// Điểm dự báo bổ sung cho các xã miền núi phía tây chưa có trạm VRAIN
+// (toạ độ từ ranh giới xã OpenStreetMap, sau sắp xếp đơn vị hành chính 2025)
+const EXTRA_POINTS = [
+  { uuid: "x01", name: "Trung tâm xã Đông Giang", area: "Đông Giang", areaType: "xã", lat: 15.9301, lng: 107.6633, extra: true },
+  { uuid: "x02", name: "Trung tâm xã Sông Kôn", area: "Sông Kôn", areaType: "xã", lat: 15.9772, lng: 107.7883, extra: true },
+  { uuid: "x03", name: "Trung tâm xã Sông Vàng", area: "Sông Vàng", areaType: "xã", lat: 15.9877, lng: 107.9004, extra: true },
+  { uuid: "x04", name: "Trung tâm xã Thạnh Mỹ", area: "Thạnh Mỹ", areaType: "xã", lat: 15.7558, lng: 107.7696, extra: true },
+  { uuid: "x05", name: "Trung tâm xã Bến Giằng", area: "Bến Giằng", areaType: "xã", lat: 15.667, lng: 107.7051, extra: true },
+  { uuid: "x06", name: "Trung tâm xã La Êê", area: "La Êê", areaType: "xã", lat: 15.6596, lng: 107.348, extra: true },
+  { uuid: "x07", name: "Trung tâm xã La Dêê", area: "La Dêê", areaType: "xã", lat: 15.5535, lng: 107.45, extra: true },
+  { uuid: "x08", name: "Trung tâm xã Khâm Đức", area: "Khâm Đức", areaType: "xã", lat: 15.5009, lng: 107.7693, extra: true },
+  { uuid: "x09", name: "Trung tâm xã Trà Đốc", area: "Trà Đốc", areaType: "xã", lat: 15.3523, lng: 108.0626, extra: true },
+  { uuid: "x10", name: "Trung tâm xã Trà Tập", area: "Trà Tập", areaType: "xã", lat: 15.1404, lng: 108.054, extra: true },
+  { uuid: "x11", name: "Trung tâm xã Trà Linh", area: "Trà Linh", areaType: "xã", lat: 15.0235, lng: 108.0573, extra: true },
+  { uuid: "x12", name: "Trung tâm xã Trà Tân", area: "Trà Tân", areaType: "xã", lat: 15.2565, lng: 108.1986, extra: true },
+  { uuid: "x13", name: "Trung tâm xã Thạnh Bình", area: "Thạnh Bình", areaType: "xã", lat: 15.4395, lng: 108.3208, extra: true },
+  { uuid: "x14", name: "Đắc Pring (phía nam)", area: "Đắc Pring", areaType: "xã", lat: 15.4, lng: 107.56, extra: true },
+  { uuid: "x15", name: "Bến Giằng (phía đông)", area: "Bến Giằng", areaType: "xã", lat: 15.64, lng: 107.86, extra: true },
+  { uuid: "x16", name: "Tây Giang (phía tây nam)", area: "Tây Giang", areaType: "xã", lat: 15.79, lng: 107.41, extra: true },
+  { uuid: "x17", name: "Avương (phía đông bắc)", area: "Avương", areaType: "xã", lat: 16.06, lng: 107.62, extra: true },
+  { uuid: "x18", name: "Hải Vân (phía tây)", area: "Hải Vân", areaType: "phường", lat: 16.15, lng: 107.86, extra: true },
+  { uuid: "x19", name: "Hùng Sơn (phía đông bắc)", area: "Hùng Sơn", areaType: "xã", lat: 15.88, lng: 107.35, extra: true },
+  { uuid: "x20", name: "Đắc Pring (phía đông nam)", area: "Đắc Pring", areaType: "xã", lat: 15.46, lng: 107.65, extra: true },
+  { uuid: "x21", name: "Trà Leng (phía tây nam)", area: "Trà Leng", areaType: "xã", lat: 15.19, lng: 107.95, extra: true },
+  { uuid: "x22", name: "Bến Giằng (phía tây bắc)", area: "Bến Giằng", areaType: "xã", lat: 15.73, lng: 107.59, extra: true },
+  { uuid: "x23", name: "Phước Năng (phía tây nam)", area: "Phước Năng", areaType: "xã", lat: 15.34, lng: 107.68, extra: true },
+  { uuid: "x24", name: "Phước Chánh (phía nam)", area: "Phước Chánh", areaType: "xã", lat: 15.22, lng: 107.8, extra: true },
+  { uuid: "x25", name: "Quế Phước (phía nam)", area: "Quế Phước", areaType: "xã", lat: 15.58, lng: 107.95, extra: true },
+  { uuid: "x26", name: "Thượng Đức (phía nam)", area: "Thượng Đức", areaType: "xã", lat: 15.76, lng: 107.89, extra: true },
+  { uuid: "x27", name: "Đắc Pring (phía đông bắc)", area: "Đắc Pring", areaType: "xã", lat: 15.55, lng: 107.68, extra: true },
+  { uuid: "x28", name: "Phước Hiệp (phía nam)", area: "Phước Hiệp", areaType: "xã", lat: 15.37, lng: 107.95, extra: true },
+  { uuid: "x29", name: "Hải Vân (phía tây nam)", area: "Hải Vân", areaType: "phường", lat: 16.06, lng: 107.83, extra: true },
+  { uuid: "x30", name: "Trà Đốc (phía đông)", area: "Trà Đốc", areaType: "xã", lat: 15.34, lng: 108.16, extra: true },
+  { uuid: "x31", name: "Nam Trà My (phía tây bắc)", area: "Nam Trà My", areaType: "xã", lat: 15.22, lng: 108.1, extra: true },
+  { uuid: "x32", name: "Đắc Pring (phía tây)", area: "Đắc Pring", areaType: "xã", lat: 15.49, lng: 107.53, extra: true },
+  { uuid: "x33", name: "Quế Phước (phía tây nam)", area: "Quế Phước", areaType: "xã", lat: 15.55, lng: 107.86, extra: true },
+  { uuid: "x34", name: "Trà Linh (phía tây bắc)", area: "Trà Linh", areaType: "xã", lat: 15.07, lng: 107.98, extra: true },
+  { uuid: "x35", name: "Phước Trà (phía đông nam)", area: "Phước Trà", areaType: "xã", lat: 15.46, lng: 108.07, extra: true },
+  { uuid: "x36", name: "Bến Giằng (phía đông nam)", area: "Bến Giằng", areaType: "xã", lat: 15.61, lng: 107.77, extra: true },
+  { uuid: "x37", name: "Nam Giang (phía bắc)", area: "Nam Giang", areaType: "xã", lat: 15.76, lng: 107.5, extra: true },
+  { uuid: "x38", name: "Bến Giằng (phía tây)", area: "Bến Giằng", areaType: "xã", lat: 15.64, lng: 107.62, extra: true },
+  { uuid: "x39", name: "Trà Linh (phía đông nam)", area: "Trà Linh", areaType: "xã", lat: 14.98, lng: 108.13, extra: true },
+  { uuid: "x40", name: "Trà Vân (phía nam)", area: "Trà Vân", areaType: "xã", lat: 15.04, lng: 108.22, extra: true }
+];
+
+let lastStationList = null;
+
+function toLocalHour(ms) {
+  const d = new Date(ms + 7 * 3600000);
+  return d.toISOString().slice(0, 13) + ":00:00+07:00";
+}
+
+function summarize(p, startMs, next) {
+  const sum = (n) => Math.round(next.slice(0, n).reduce((a, b) => a + (Number(b) || 0), 0) * 10) / 10;
+  let pk = -1;
+  let pv = 0;
+  next.forEach((v, k) => {
+    if ((Number(v) || 0) > pv) { pv = Number(v); pk = k; }
+  });
+  const out = {
+    uuid: p.uuid, name: p.name, area: p.area, areaType: p.areaType || "", lat: p.lat, lng: p.lng,
+    h24: sum(24), h48: sum(48), h72: sum(72),
+    peak: pk >= 0 ? { time: toLocalHour(startMs + pk * 3600000), mm: pv } : null,
+    hourly: next,
+  };
+  if (p.extra) out.extra = true;
+  return out;
+}
+
+// Nguồn 1: Open-Meteo (ECMWF IFS 9 km, dự phòng 0,25°)
+async function ecmwfOpenMeteo(pts) {
   const lat = pts.map((p) => p.lat.toFixed(4)).join(",");
   const lon = pts.map((p) => p.lng.toFixed(4)).join(",");
+  const build = (m) =>
+    `${OPEN_METEO_URL}?latitude=${lat}&longitude=${lon}&hourly=precipitation&models=${m}&forecast_days=4&timeformat=unixtime`;
   let model = "ecmwf_ifs";
   let label = "ECMWF IFS HRES 9 km";
-  const build = (m) =>
-    `${OPEN_METEO_URL}?latitude=${lat}&longitude=${lon}&hourly=precipitation&models=${m}&forecast_days=4&timezone=Asia%2FHo_Chi_Minh`;
   let r = await fetch(build(model));
-  if (!r.ok) {
+  if (!r.ok && r.status !== 429) {
     model = "ecmwf_ifs025";
     label = "ECMWF IFS 0,25° (~25 km)";
     r = await fetch(build(model));
   }
-  if (!r.ok) throw new Error(`Open-Meteo ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) throw new Error(`Open-Meteo ${r.status}: ${(await r.text()).slice(0, 160)}`);
   const arr = await r.json();
   const list = Array.isArray(arr) ? arr : [arr];
   const now = Date.now();
-  let startIso = null;
+  let startMs = null;
   const points = pts.map((p, i) => {
     const h = (list[i] && list[i].hourly) || {};
-    const times = h.time || [];
+    const times = (h.time || []).map((t) => t * 1000);
     const vals = h.precipitation || [];
-    let start = times.findIndex((t) => Date.parse(`${t}:00+07:00`) > now);
-    if (start < 0) start = times.length;
-    if (!startIso && times[start]) startIso = `${times[start]}:00+07:00`;
-    const next = vals.slice(start, start + 72).map((v) => (v == null ? null : Math.round(Number(v) * 10) / 10));
-    const sum = (n) => Math.round(next.slice(0, n).reduce((a, b) => a + (Number(b) || 0), 0) * 10) / 10;
-    let pk = -1;
-    let pv = 0;
-    next.forEach((v, k) => {
-      if ((Number(v) || 0) > pv) { pv = Number(v); pk = k; }
-    });
-    return {
-      uuid: p.uuid,
-      name: p.name,
-      area: p.area,
-      lat: p.lat,
-      lng: p.lng,
-      h24: sum(24),
-      h48: sum(48),
-      h72: sum(72),
-      peak: pk >= 0 ? { time: `${times[start + pk]}:00+07:00`, mm: pv } : null,
-      hourly: next,
-    };
+    let st = times.findIndex((t) => t > now);
+    if (st < 0) st = times.length;
+    if (startMs == null && times[st]) startMs = times[st];
+    const next = vals.slice(st, st + 72).map((v) => (v == null ? null : Math.round(Number(v) * 10) / 10));
+    return summarize(p, times[st] || startMs || now, next);
   });
+  return { points, startMs, label, model, provider: "Open-Meteo (CC BY 4.0)" };
+}
+
+// Nguồn 2 (dự phòng khi Open-Meteo hết lượt/lỗi): MET Norway Locationforecast (ECMWF IFS)
+async function ecmwfMetNorway(pts) {
+  const now = Date.now();
+  const startMs = Math.ceil(now / 3600000) * 3600000;
+  const one = async (p) => {
+    const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${p.lat.toFixed(4)}&lon=${p.lng.toFixed(4)}`;
+    const r = await fetch(url, { headers: { "User-Agent": "AVC-Hydro-Monitor/1.0 pctt.avuonghydro.com avchochua@gmail.com" } });
+    if (!r.ok) throw new Error(`MET Norway ${r.status}`);
+    const j = await r.json();
+    const hours = new Map();
+    ((j.properties && j.properties.timeseries) || []).forEach((ts) => {
+      const t = Date.parse(ts.time);
+      const d = ts.data || {};
+      if (d.next_1_hours && d.next_1_hours.details) {
+        hours.set(t, Number(d.next_1_hours.details.precipitation_amount) || 0);
+      } else if (d.next_6_hours && d.next_6_hours.details) {
+        const v = (Number(d.next_6_hours.details.precipitation_amount) || 0) / 6;
+        for (let k = 0; k < 6; k++) if (!hours.has(t + k * 3600000)) hours.set(t + k * 3600000, v);
+      }
+    });
+    const next = [];
+    for (let k = 0; k < 72; k++) {
+      const v = hours.get(startMs + k * 3600000);
+      next.push(v == null ? null : Math.round(v * 10) / 10);
+    }
+    return summarize(p, startMs, next);
+  };
+  const points = new Array(pts.length);
+  let idx = 0;
+  let fails = 0;
+  const worker = async () => {
+    while (idx < pts.length) {
+      const i = idx++;
+      try { points[i] = await one(pts[i]); } catch (e) { fails++; points[i] = null; }
+    }
+  };
+  await Promise.all(Array.from({ length: 12 }, worker));
+  const ok = points.filter(Boolean);
+  if (!ok.length) throw new Error(`MET Norway lỗi toàn bộ (${fails} điểm)`);
+  return { points: ok, startMs, label: "ECMWF IFS 9 km (qua MET Norway)", model: "met-norway", provider: "MET Norway (CC BY 4.0)" };
+}
+
+async function fetchEcmwfMap(cityParam) {
+  const city = String(cityParam || "32").replace(/\D/g, "") || "32";
+  if (ecmwfMapCache.data && ecmwfMapCache.city === city && Date.now() - ecmwfMapCache.at < 60 * 60000) {
+    return ecmwfMapCache.data;
+  }
+  let stations = [];
+  try {
+    const vp = await fetchVrainPublic(city);
+    stations = vp.stations || [];
+    if (stations.length) lastStationList = stations;
+  } catch (e) {
+    stations = lastStationList || [];
+  }
+  const pts = stations.map((p) => ({ uuid: p.uuid, name: p.name, area: p.area, areaType: p.areaType, lat: p.lat, lng: p.lng }))
+    .concat(city === "32" ? EXTRA_POINTS : []);
+  if (!pts.length) throw new Error("Không có danh sách điểm để lấy dự báo");
+  let result;
+  const errors = [];
+  try {
+    result = await ecmwfOpenMeteo(pts);
+  } catch (e) {
+    errors.push(String(e.message || e));
+    try {
+      result = await ecmwfMetNorway(pts);
+    } catch (e2) {
+      errors.push(String(e2.message || e2));
+      if (ecmwfMapCache.data && ecmwfMapCache.city === city) return Object.assign({}, ecmwfMapCache.data, { stale: true, errors });
+      throw new Error(errors.join(" | "));
+    }
+  }
   const data = {
     ok: true,
     source: "ecmwf-map",
-    model: label,
-    modelCode: model,
-    provider: "Open-Meteo (CC BY 4.0)",
+    model: result.label,
+    modelCode: result.model,
+    provider: result.provider,
     city,
-    startTime: startIso,
+    startTime: result.startMs ? toLocalHour(result.startMs) : null,
     fetchedAt: new Date().toISOString(),
-    count: points.length,
-    points,
+    count: result.points.length,
+    extraCount: result.points.filter((p) => p.extra).length,
+    fallbackReason: errors.length ? errors[0] : undefined,
+    points: result.points,
   };
   ecmwfMapCache = { at: Date.now(), city, data };
   return data;
@@ -528,7 +651,7 @@ export default async function handler(req, res) {
     if (source === "windy") {
       const model = String(req.query.model || "gfs").toLowerCase();
       const output = await fetchWindy(model);
-      return jsonOk(res, output, "s-maxage=1800, stale-while-revalidate=3600");
+      return jsonOk(res, output, "s-maxage=3600, stale-while-revalidate=7200");
     }
 
     if (source === "avc") {
@@ -556,7 +679,7 @@ export default async function handler(req, res) {
 
     if (source === "ecmwf-map" || source === "ecmwf") {
       const output = await fetchEcmwfMap(req.query.city);
-      return jsonOk(res, output, "s-maxage=1800, stale-while-revalidate=3600");
+      return jsonOk(res, output, "s-maxage=3600, stale-while-revalidate=7200");
     }
 
     if (source === "all") {
