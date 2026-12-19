@@ -2033,6 +2033,74 @@ async function handleManualHistory(req, res) {
 }
 
 /* ======================================================
+   PUBLIC STATIONS: mực nước nhiều trạm thủy văn (Đài KTTV Trung Bộ)
+   Mã trạm đối chiếu với bản tin 110/QTVHLHC-VGTB ngày 19/12/2026.
+   verified:false = mã trạm chưa khớp hoàn toàn với bản tin, đang đối chiếu.
+====================================================== */
+
+const PUBLIC_TTB_STATIONS = [
+  { code: "THANHMY", ttb: "553000", name: "Thành Mỹ", river: "Vu Gia", a1: 15, a2: 19, a3: 22, verified: true },
+  { code: "HOIKHACH", ttb: "553100", name: "Hội Khách", river: "Vu Gia", a1: 14.5, a2: 15.5, a3: 16.5, verified: true },
+  { code: "AINGHIA", ttb: "553300", name: "Ái Nghĩa", river: "Vu Gia", a1: 6.5, a2: 8, a3: 9, verified: true },
+  { code: "NONGSON", ttb: "553600", name: "Nông Sơn", river: "Thu Bồn", a1: 11, a2: 13, a3: 15, verified: true },
+  { code: "CAULAU", ttb: "553700", name: "Câu Lâu", river: "Thu Bồn", a1: 2, a2: 3, a3: 4, verified: false },
+];
+
+let publicStationsCache = { at: 0, data: null };
+
+function ttbRawToIso(raw) {
+  const m = String(raw || "").match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+07:00` : null;
+}
+
+async function handlePublicStations(req, res) {
+  const hours = Math.min(Math.max(num(req.query.hours, 26), 2), 72);
+  if (publicStationsCache.data && publicStationsCache.hours === hours && Date.now() - publicStationsCache.at < 5 * 60000) {
+    return json(res, 200, publicStationsCache.data, "s-maxage=600, stale-while-revalidate=1200");
+  }
+  const endTime = new Date();
+  const startTime = new Date(endTime.getTime() - hours * 3600000);
+  const results = await Promise.all(
+    PUBLIC_TTB_STATIONS.map((st) =>
+      fetchTtbStationSeries({
+        stationId: st.ttb,
+        startTime,
+        endTime,
+        tableName: "mucnuoc_oday",
+        stepMinutes: 60,
+        aggregate: 0,
+        timeoutMs: 12000,
+      }).catch((e) => ({ ok: false, error: String(e && e.message || e), data: [] }))
+    )
+  );
+  const stations = PUBLIC_TTB_STATIONS.map((st, i) => {
+    const r = results[i] || {};
+    const series = (r.data || [])
+      .map((x) => ({ t: ttbRawToIso(x.raw_time), v: x.value_m == null ? null : Math.round(Number(x.value_m) * 100) / 100 }))
+      .filter((x) => x.t && x.v != null && isFinite(x.v))
+      .sort((a, b) => (a.t < b.t ? -1 : 1));
+    const last = series.length ? series[series.length - 1] : null;
+    return Object.assign({}, st, {
+      ok: !!(r.ok && last),
+      latest: last,
+      series,
+      error: r.ok ? undefined : (r.error || "Không có số liệu"),
+    });
+  });
+  const data = {
+    ok: stations.some((s) => s.ok),
+    mode: "stations",
+    source: "Đài Khí tượng Thủy văn khu vực Trung Bộ",
+    unit: "m",
+    hours,
+    fetchedAt: new Date().toISOString(),
+    stations,
+  };
+  if (data.ok) publicStationsCache = { at: Date.now(), hours, data };
+  return json(res, data.ok ? 200 : 502, data, data.ok ? "s-maxage=600, stale-while-revalidate=1200" : "no-store");
+}
+
+/* ======================================================
    OBSERVED / TTB SYNC
 ====================================================== */
 
@@ -3080,6 +3148,10 @@ export default async function handler(req, res) {
       return handleManualHistory(req, res);
     }
 
+    if (mode === "stations" || mode === "public-stations") {
+      return handlePublicStations(req, res);
+    }
+
     if (mode === "debug-ttb") {
       if (req.method !== "GET") {
         return json(res, 405, {
@@ -3234,6 +3306,7 @@ export default async function handler(req, res) {
         "current-input",
         "manual-history",
         "debug-ttb",
+        "stations",
         "sync-ttb",
         "observed-latest",
         "observed-history",
